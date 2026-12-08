@@ -21,10 +21,10 @@ Después visitá `http://localhost:8000`.
 
 ## Portafolio
 
-La galería de FIPQ y Witchu usa fondo oscuro, capturas reales y una entrada escalonada al desplazarse. Cada captura hace un paneo sutil en bucle, muestra un enlace directo al sitio publicado y lleva una descripción breve de su recorrido UX/UI. Los colores propios de cada proyecto aparecen dentro de su captura; la interfaz de Tukur mantiene su paleta de blanco, tinta y cobalto.
+La página se cuenta en cinco pantallas: inicio, entender, diseñar, construir y contacto. El desplazamiento conserva el control del visitante, mientras el menú señala la etapa activa y permite saltar a otra. En escritorio, el ajuste suave acerca cada pantalla completa; en móvil el desplazamiento queda libre.
 
-El inicio usa el logo original como centro del engranaje, con tres etapas que avanzan solas y también se pueden elegir manualmente. El engranaje y sus órbitas acompañan el movimiento del cursor y del desplazamiento. Al recorrer la página, las secciones aparecen por etapas, la franja tipográfica y los trazos acompañan la lectura y las vistas de proyecto se mueven suavemente. El botón «Reducir movimiento» y la preferencia del sistema detienen las animaciones; las etapas siguen disponibles para elegir manualmente. Los enlaces de la galería abren las experiencias publicadas para explorarlas en vivo.
+Los pasos de diseño y construcción muestran capturas reales de FIPQ y Witchu, enlazadas a sus sitios publicados para explorarlos en vivo. El logo original permanece centrado en su engranaje. El control «Reducir movimiento» y la preferencia del sistema detienen las animaciones sin ocultar contenido ni bloquear la navegación.
 
-La oferta principal publicada se concentra en sitios web, portafolios y dirección digital. Las necesidades de automatización, integraciones y análisis de datos se evalúan según alcance y equipo, como expresa el cuestionario de Tukur.
+La página prioriza el proceso de trabajo y dos proyectos publicados por encima de una lista extensa de servicios.
 
 El dominio oficial es `tukursolutions.com`; las URL canónicas y los metadatos sociales ya usan ese dominio.

@@ -5,6 +5,8 @@ colors:
   paper: "#ffffff"
   paper-strong: "#f8fafc"
   ink: "#182230"
+  night: "#0b1017"
+  night-soft: "#a9b4c3"
   muted: "#596575"
   accent: "#2858cc"
   accent-deep: "#1d4299"
@@ -52,7 +54,7 @@ components:
     textColor: "{colors.ink}"
     typography: "{typography.label}"
     padding: "13px 18px"
-  contact-panel:
+  contact-screen:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper-strong}"
 ---
@@ -63,7 +65,7 @@ components:
 
 **Creative North Star: "El taller del búho"**
 
-Tukur se presenta como un espacio donde una persona observa, interpreta, decide y diseña antes de construir con tecnología. La página combina la precisión de un estudio digital con la sensibilidad de un taller artístico. El búho original es la firma; el engranaje expresa el proceso sin competir con la lectura.
+Tukur se presenta como un espacio donde una persona observa, interpreta, decide y diseña antes de construir con tecnología. La página guía a cada visitante por cinco pantallas: inicio, entender, diseñar, construir y contacto. El búho original es la firma; el engranaje expresa el proceso sin competir con la lectura.
 
 La identidad usa mucho espacio, una jerarquía editorial clara y una paleta corta. Las expresiones de cada cliente pueden ser distintas entre sí; el marco de Tukur conserva siempre su propia voz. La referencia editorial de Awesome DESIGN.md para Mistral.ai orientó la jerarquía, el ritmo y el uso selectivo del acento; sus colores, tipografías y elementos de marca no forman parte de Tukur.
 
@@ -73,7 +75,7 @@ La identidad usa mucho espacio, una jerarquía editorial clara y una paleta cort
 - Blanco, tinta azul oscuro y un único acento cobalto.
 - Manrope en todos los textos, con pesos asignados por función.
 - Composición editorial de bordes rectos y líneas finas, con capturas de proyectos de esquinas redondeadas y círculos como motivo secundario.
-- Movimiento en el engranaje y una secuencia de tres etapas alrededor del logo; trazos que acompañan la lectura y entradas escalonadas en los proyectos.
+- Transiciones de pantalla que acompañan el desplazamiento y enlazan el relato con dos proyectos publicados.
 
 ## Colors
 
@@ -83,6 +85,8 @@ El blanco da aire al contenido; la tinta sostiene la lectura; el cobalto dirige 
 
 - **Cobalto** (`{colors.accent}`, `#2858cc`): CTA principal, palabras clave del hero, trazos del engranaje y estados de foco.
 - **Cobalto profundo** (`{colors.accent-deep}`, `#1d4299`): hover, enlaces y etiquetas que necesitan contraste sobre superficies claras.
+- **Noche** (`{colors.night}`, `#0b1017`): fondo de las pantallas que muestran trabajo publicado y cierre de contacto.
+- **Texto sobre noche** (`{colors.night-soft}`, `#a9b4c3`): párrafos y datos secundarios sobre superficies oscuras.
 
 ### Neutral
 
@@ -113,17 +117,15 @@ El blanco da aire al contenido; la tinta sostiene la lectura; el cobalto dirige 
 
 ## Layout
 
-El contenido ocupa hasta `1240px` y se centra. El margen lateral es de `32px` en escritorio, `22px` hasta `820px` y `20px` hasta `760px`. Las secciones se separan con líneas finas y un espacio vertical de `clamp(70px, 9vw, 118px)`; en móvil el espacio ronda `68px`.
+El contenido ocupa hasta `1240px` y se centra. El margen lateral es de `32px` en escritorio y se reduce a `20px` en móvil.
 
-El hero usa dos columnas para equilibrar mensaje y logo; en móvil se apilan. La comparación entre inteligencia natural y artificial es de dos columnas en escritorio y una en móvil. Los servicios pasan de tres columnas a una; los casos pasan de dos a una. En todos los tamaños, el contenido debe leerse en el mismo orden lógico: propuesta, filosofía, servicios, proceso, trabajos y contacto.
-
-La página usa márgenes amplios y contenido breve. La galería da espacio a vistas animadas de cada trabajo; cada pieza lleva una descripción corta y un enlace al sitio publicado.
+La navegación forma un recorrido de cinco pantallas: inicio, entender, diseñar, construir y contacto. Cada pantalla llena al menos el alto visible, con ajuste de desplazamiento por proximidad en escritorio y desplazamiento libre en móvil. El hero equilibra el mensaje con el logo; las pantallas de proyectos ponen una captura real junto a una explicación breve. En móvil, todas las composiciones se apilan y conservan su orden de lectura.
 
 ## Elevation & Depth
 
 La página es principalmente plana. Los divisores y los cambios entre blanco y tinta crean estructura. La galería de proyectos usa un fondo oscuro para dar presencia a las capturas. La navegación móvil y el control de movimiento se separan con bordes y superficies; el logo recibe una sombra externa neutra para destacarlo sin modificar los píxeles del archivo.
 
-El panel de contacto usa tinta oscura como cierre visual. Sus círculos tenues aportan profundidad sin competir con el mensaje ni con el botón de contacto.
+La pantalla de contacto usa tinta oscura como cierre visual. Los círculos que enmarcan el logo aportan profundidad sin competir con el mensaje ni con el botón de contacto.
 
 ## Shapes
 
@@ -142,23 +144,19 @@ El activo oficial es [`assets/tukur-logo-original.png`](assets/tukur-logo-origin
 
 ### Navegación
 
-Barra superior pegajosa con logo a la izquierda, enlaces directos a secciones y un CTA de contacto. En móvil los enlaces se muestran en un panel vertical controlado por un botón de menú con estado accesible; Escape lo cierra. La navegación debe ayudar a encontrar servicios, proyectos y contacto de inmediato.
+Barra superior fija con el logo, enlaces a las tres etapas y un CTA de contacto. La etapa activa queda marcada mientras el visitante avanza; los enlaces permiten saltar entre pantallas. En móvil los enlaces se muestran en un panel vertical controlado por un botón con estado accesible; Escape lo cierra. El desplazamiento sigue bajo control del visitante.
 
-### Comparación de inteligencias
+### Recorrido
 
-Dos bloques simétricos con títulos directos y explicaciones claras. La inteligencia natural comprende, analiza, decide y diseña; la artificial ayuda a explorar y construir bajo dirección humana. Los trazos se dibujan bajo los títulos y al pie de la comparación; ninguna animación cruza o desplaza el texto.
-
-### Servicios y proceso
-
-Los divisores ordenan los servicios sin añadir iconos genéricos. Cada servicio dice qué problema ayuda a resolver. La numeración se reserva para los tres pasos del proceso: escuchar, definir y construir con el cliente. Una línea al margen avanza con la lectura sin condicionar el acceso al contenido.
+El recorrido presenta tres decisiones en orden: entender a quién sirve la solución, diseñar una experiencia clara y construir algo que ya se pueda explorar. Cada pantalla mantiene una sola idea principal y un enlace claro al paso siguiente. No atrapar el scroll ni esconder contenido para crear el efecto.
 
 ### Casos de trabajo
 
-La galería presenta capturas reales de FIPQ y Witchu con un paneo lento que muestra la interfaz y se detiene con movimiento reducido. Cada captura enlaza al sitio publicado; el nombre y una línea sobre su recorrido UX/UI dan contexto sin competir con el trabajo. Las capturas son evidencia, no decoración. No atribuir resultados, funciones ni tareas que el proyecto no documente.
+Las pantallas de diseño y construcción presentan capturas reales de FIPQ y Witchu. Cada una lleva al sitio publicado y lleva el nombre del proyecto junto a una línea de contexto UX/UI. Las capturas son evidencia, no decoración. No atribuir resultados, funciones ni tareas que el proyecto no documente.
 
 ### Escenario del logo y movimiento
 
-El logo es el punto focal, despejado y centrado en el engranaje; este gira lentamente y su entorno responde hasta cinco grados al cursor o al desplazamiento. Tres controles muestran el paso de escuchar a diseñar y construir, con avance automático que se detiene cuando se reduce el movimiento. Los proyectos aparecen al avanzar por la página, y sus capturas hacen un paneo sutil hacia el contenido. Los trazos de filosofía y proceso acompañan la lectura. Mantener el control visible para reducir animaciones y respetar `prefers-reduced-motion`. El movimiento nunca condiciona la lectura ni el acceso al sitio publicado.
+El logo original permanece centrado en el engranaje. Las transiciones acompañan la entrada de cada pantalla; los nodos del mapa y las vistas de proyectos se mueven solo para aclarar la secuencia. En escritorio, el ajuste de scroll es por proximidad; no se impide avanzar libremente. En móvil no hay ajuste forzado. Mantener el control visible para reducir animaciones y respetar `prefers-reduced-motion`; el movimiento nunca condiciona la lectura ni el acceso a los sitios publicados.
 
 ## Do's and Don'ts
 
