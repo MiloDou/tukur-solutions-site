@@ -104,8 +104,8 @@ El blanco da aire al contenido; la tinta sostiene la lectura; el cobalto dirige 
 ### Jerarquía
 
 - **Texto que acompaña al logo y títulos:** Manrope Semibold `600` o Bold `700`. Las letras ya integradas en el PNG original se conservan intactas. El titular principal usa `700`, `clamp(48px, 6.5vw, 88px)`, una interlínea de `0.99` y un interletrado de `-0.035em`.
-- **Encabezados de sección:** Manrope `700`, aproximadamente `clamp(36px, 5vw, 62px)`, interlínea `1.04`.
-- **Títulos de servicio y proyecto:** Manrope `600` o `700`, de `20px` a `26px` según la jerarquía.
+- **Encabezados de sección:** Manrope `700`, aproximadamente `clamp(36px, 5vw, 62px)`, interlínea `1.04`; filosofía y proyectos pueden crecer hasta `72px`.
+- **Títulos de servicio y proyecto:** Manrope `600` o `700`, de `20px` a `30px` según la jerarquía.
 - **Textos y párrafos:** Manrope Regular `400`, normalmente de `14px` a `19px`, con interlínea generosa cercana a `1.75`. Evitar renglones demasiado largos.
 - **Botones y etiquetas:** Manrope Medium `500`, con tamaño que siga siendo legible. Las mayúsculas se reservan para etiquetas breves; los párrafos se escriben en caja normal.
 
@@ -117,7 +117,7 @@ El contenido ocupa hasta `1240px` y se centra. El margen lateral es de `32px` en
 
 El hero usa dos columnas para equilibrar mensaje y logo; en móvil se apilan. La comparación entre inteligencia natural y artificial es de dos columnas en escritorio y una en móvil. Los servicios pasan de tres columnas a una; los casos pasan de dos a una. En todos los tamaños, el contenido debe leerse en el mismo orden lógico: propuesta, filosofía, servicios, proceso, trabajos y contacto.
 
-La página combina márgenes amplios con bloques densos de información útil. No comprimir los proyectos hasta convertirlos en miniaturas: cada caso necesita suficiente espacio para mostrar el trabajo real, explicar el aporte de Tukur y ofrecer un enlace claro al resultado publicado.
+La página usa márgenes amplios y contenido breve. La galería da espacio a vistas animadas de cada trabajo; cada pieza lleva una descripción corta y un enlace al sitio publicado.
 
 ## Elevation & Depth
 
@@ -154,11 +154,11 @@ Los divisores ordenan los servicios sin añadir iconos genéricos. Cada servicio
 
 ### Casos de trabajo
 
-Cada caso debe mostrar una imagen reconocible del proyecto publicado, su nombre, el problema que resolvía, el aporte concreto de Tukur y un enlace al sitio. Las acciones para explorar el sitio y abrir el proceso permanecen visibles sobre la captura. Al abrir el proceso, dos anotaciones aparecen en la imagen y una lista explica necesidad y decisión; la entrega sigue visible en los datos del caso. En móvil, la lista conserva la información sin superponer anotaciones a la captura. Las capturas son evidencia de trabajo, no decoración. Si se usa una composición editorial adicional, distinguirla de una captura real. No atribuir resultados, métricas ni tareas que el proyecto no documente.
+La galería presenta capturas reales de FIPQ y Witchu con un paneo lento que muestra la interfaz y se detiene con movimiento reducido. Cada captura enlaza al sitio publicado; el nombre y una línea sobre su recorrido UX/UI dan contexto sin competir con el trabajo. Las capturas son evidencia, no decoración. No atribuir resultados, funciones ni tareas que el proyecto no documente.
 
 ### Escenario del logo y movimiento
 
-El logo es el punto focal; el engranaje gira lentamente y su entorno responde hasta cinco grados al cursor o al desplazamiento. Tres controles muestran el paso de escuchar a diseñar y construir, con avance automático que se detiene cuando se reduce el movimiento. Las capturas aparecen de forma escalonada y responden al cursor o al foco con un acercamiento leve y una invitación a explorar el sitio. Los trazos de filosofía y proceso avanzan con la lectura. Mantener el control visible para reducir animaciones y respetar `prefers-reduced-motion`. El movimiento nunca condiciona la lectura ni el acceso a contenido.
+El logo es el punto focal, despejado y centrado en el engranaje; este gira lentamente y su entorno responde hasta cinco grados al cursor o al desplazamiento. Tres controles muestran el paso de escuchar a diseñar y construir, con avance automático que se detiene cuando se reduce el movimiento. Los proyectos aparecen al avanzar por la página, y sus capturas hacen un paneo sutil hacia el contenido. Los trazos de filosofía y proceso acompañan la lectura. Mantener el control visible para reducir animaciones y respetar `prefers-reduced-motion`. El movimiento nunca condiciona la lectura ni el acceso al sitio publicado.
 
 ## Do's and Don'ts
 
