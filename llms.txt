@@ -1,14 +1,14 @@
 # Tukur Solutions
 
-> Tukur Solutions es un estudio digital de Guatemala que diseña experiencias UX/UI y construye sitios web, sistemas y automatizaciones a la medida.
+> Tukur Solutions es un estudio digital de Guatemala que crea páginas web, herramientas para organizar el trabajo y reportes de datos fáciles de entender.
 
-Tukur acompaña a negocios, organizaciones y proyectos culturales desde la comprensión de una necesidad hasta el diseño y la construcción de una solución digital. Sus servicios incluyen diseño UX/UI, sitios web, sistemas y automatización. El alcance se define con cada cliente. La IA sirve como apoyo para explorar y construir; las decisiones de producto y diseño siguen bajo dirección humana.
+Tukur acompaña a negocios y organizaciones desde la comprensión de una necesidad hasta el diseño y la construcción de una solución digital. Sus servicios incluyen páginas web, herramientas para organizar tareas y reportes de datos. El alcance se acuerda con cada cliente.
 
 ## Sitio oficial
 
 - [Inicio](https://tukursolutions.com/): Presentación de Tukur Solutions y su propuesta.
-- [Servicios](https://tukursolutions.com/#servicios): Diseño UX/UI, sitios web, sistemas y automatización.
+- [Servicios](https://tukursolutions.com/#servicios): Diseño de pantallas, páginas web, sistemas y reportes de datos.
 - [Proceso](https://tukursolutions.com/#proceso): Entender, definir, diseñar y construir con el cliente.
-- [Demo interactiva](https://tukursolutions.com/#demo): Prototipo conceptual de seguimiento de una solicitud; no es un sistema publicado para un cliente.
-- [Proyectos](https://tukursolutions.com/#trabajo): Festival Internacional de Poesía de Quetzaltenango y Metáfora Editores; Witchu, el portafolio de Luis Gómez.
+- [Demostración interactiva](https://tukursolutions.com/#demo): Ejemplo ficticio con vistas de solicitudes, proyectos y reportes.
+- [Proyectos](https://tukursolutions.com/#trabajo): Festival Internacional de Poesía de Quetzaltenango y Witchu, el portafolio de Luis Gómez.
 - [Contacto](https://tukursolutions.com/#contacto): Información para conversar sobre un proyecto.

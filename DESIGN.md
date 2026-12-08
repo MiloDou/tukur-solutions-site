@@ -1,6 +1,6 @@
 ---
 name: Tukur Solutions
-description: Estudio digital de Guatemala: diseño UX/UI, sitios web y sistemas con dirección humana.
+description: Estudio digital de Guatemala: páginas web, herramientas de trabajo y reportes de datos claros.
 colors:
   paper: "#ffffff"
   paper-strong: "#f8fafc"
@@ -65,7 +65,7 @@ components:
 
 **Creative North Star: "El taller del búho"**
 
-Tukur se presenta como un estudio digital de Guatemala que convierte ideas y procesos en soluciones digitales útiles. La página explica sus servicios —diseño UX/UI, sitios web, sistemas y automatización—, muestra cómo trabaja, presenta un prototipo conceptual interactivo y dos proyectos publicados. El búho original es la firma; el engranaje expresa el proceso sin competir con la lectura.
+Tukur se presenta como un estudio digital de Guatemala que crea páginas web, herramientas para organizar el trabajo y reportes de datos fáciles de entender. La página explica sus servicios con palabras sencillas, muestra cómo trabaja, presenta una demostración interactiva con datos ficticios y dos proyectos publicados. El logo original es la firma y debe permanecer claro, completo y fácil de reconocer.
 
 La identidad usa mucho espacio, una jerarquía editorial clara y una paleta corta. Las expresiones de cada cliente pueden ser distintas entre sí; el marco de Tukur conserva siempre su propia voz. La referencia editorial de Awesome DESIGN.md para Mistral.ai orientó la jerarquía, el ritmo y el uso selectivo del acento; sus colores, tipografías y elementos de marca no forman parte de Tukur.
 
@@ -75,7 +75,7 @@ La identidad usa mucho espacio, una jerarquía editorial clara y una paleta cort
 - Blanco, tinta azul oscuro y un único acento cobalto.
 - Manrope en todos los textos, con pesos asignados por función.
 - Composición editorial de bordes rectos y líneas finas, con capturas de proyectos de esquinas redondeadas y círculos como motivo secundario.
-- Un patrón geométrico Truchet en movimiento, integrado al engranaje y al logo en el hero.
+- El logo original, centrado sobre un fondo claro y enmarcado por dos círculos estáticos y discretos.
 - Transiciones de pantalla que enlazan la explicación del estudio, el proceso y dos proyectos publicados.
 
 ## Colors
@@ -120,7 +120,7 @@ El blanco da aire al contenido; la tinta sostiene la lectura; el cobalto dirige 
 
 El contenido ocupa hasta `1240px` y se centra. El margen lateral es de `32px` en escritorio y se reduce a `20px` en móvil.
 
-La navegación forma un recorrido de siete pantallas: inicio, servicios, proceso, demo conceptual, dos casos de trabajo y contacto. Cada pantalla llena al menos el alto visible, con ajuste de desplazamiento por proximidad en escritorio y desplazamiento libre en móvil. El hero presenta con claridad qué hace Tukur junto al logo; las pantallas de proyectos explican una necesidad y una decisión UX/UI junto a una captura real. En móvil, todas las composiciones se apilan y conservan su orden de lectura.
+La navegación forma un recorrido de siete pantallas: inicio, servicios, proceso, demostración, dos casos de trabajo y contacto. Cada pantalla llena al menos el alto visible, con ajuste de desplazamiento por proximidad en escritorio y desplazamiento libre en móvil. El hero explica qué hace Tukur junto al logo; las pantallas de proyectos muestran una necesidad, lo que se hizo y un enlace al sitio publicado. En móvil, todas las composiciones se apilan y conservan su orden de lectura.
 
 ## Elevation & Depth
 
@@ -149,15 +149,15 @@ Barra superior fija con el logo, enlaces a servicios, proceso y proyectos y un C
 
 ### Recorrido
 
-El recorrido presenta tres servicios, cuatro etapas de trabajo, una demo conceptual que se puede avanzar y dos proyectos. La demo ilustra cómo cambia el estado de una solicitud en una interfaz; se identifica expresamente como prototipo y no como un producto publicado. Cada pantalla mantiene una idea principal y un enlace claro al paso siguiente. No atrapar el scroll ni esconder contenido para crear el efecto.
+El recorrido presenta tres servicios, cuatro etapas de trabajo, una demostración con vistas de solicitudes, proyectos y reportes, y dos proyectos publicados. La demostración permite recorrer cinco estados de una solicitud y está identificada claramente como un ejemplo con datos ficticios. Cada pantalla mantiene una idea principal y un enlace claro al paso siguiente. No atrapar el scroll ni esconder contenido para crear el efecto.
 
 ### Casos de trabajo
 
-Las pantallas de proyectos presentan capturas reales de FIPQ y Witchu, con una necesidad y una decisión UX/UI explicadas de forma breve. Cada una lleva al sitio publicado. Las capturas son evidencia, no decoración. No atribuir resultados, funciones ni tareas que el proyecto no documente. Sistemas y automatización se describen como servicios cuyo alcance se define con cada cliente; no como casos ya publicados.
+Las pantallas de proyectos presentan el Festival Internacional de Poesía de Quetzaltenango y Witchu con una explicación breve del trabajo realizado y un enlace al sitio publicado. El caso del festival debe reflejar la portada vigente, sus accesos al festival y Metáfora Editores, y sus rutas al manifiesto, programa y catálogo. No atribuir resultados, funciones ni tareas que el proyecto no documente. El análisis de datos se presenta como un servicio; los valores de la demostración son ficticios.
 
 ### Escenario del logo y movimiento
 
-El logo original permanece centrado en el engranaje. El patrón Truchet en azul y blanco se mueve en un bucle lento dentro del anillo del hero; las pantallas de servicios, proceso y proyectos aparecen con transiciones breves al entrar en la vista. En escritorio, el ajuste de scroll es por proximidad; no se impide avanzar libremente. En móvil no hay ajuste forzado. Mantener el control visible para reducir animaciones y respetar `prefers-reduced-motion`; el movimiento nunca condiciona la lectura ni el acceso a los sitios publicados.
+El logo original permanece centrado, completo y sobre una superficie clara. El hero no lleva fondos en movimiento ni adornos que se crucen con el logo. Las pantallas de servicios, proceso y proyectos aparecen con transiciones breves; la demostración cambia entre vistas y etapas al pulsar sus controles. En escritorio, el ajuste de scroll es por proximidad; no se impide avanzar libremente. En móvil no hay ajuste forzado. Mantener el control visible para reducir animaciones y respetar `prefers-reduced-motion`; el movimiento nunca condiciona la lectura ni el acceso a los sitios publicados.
 
 ## Do's and Don'ts
 
@@ -177,4 +177,4 @@ El logo original permanece centrado en el engranaje. El patrón Truchet en azul 
 - **Don't** añadir degradados, vidrio, brillos o chips decorativos que desplacen el trabajo y el mensaje.
 - **Don't** usar ilustraciones genéricas de IA para representar el criterio humano.
 - **Don't** usar mayúsculas en párrafos ni etiquetas diminutas para sostener el estilo editorial.
-- **Don't** presentar automatización, datos o resultados como capacidades comprobadas por un caso si no hay evidencia pública de ese trabajo.
+- **Don't** mostrar datos ficticios sin identificarlos como ejemplos ni atribuir resultados a proyectos sin evidencia pública.

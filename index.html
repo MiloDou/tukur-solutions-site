@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Estudio digital en Guatemala. Tukur Solutions diseña experiencias UX/UI y construye sitios web, sistemas y automatizaciones a la medida.">
-  <title>Tukur Solutions — Diseño UX/UI y soluciones digitales</title>
+  <meta name="description" content="Estudio digital en Guatemala. Creamos páginas web, herramientas para organizar el trabajo y reportes de datos fáciles de entender.">
+  <title>Tukur Solutions — Páginas web, sistemas y datos</title>
   <link rel="canonical" href="https://tukursolutions.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_GT">
   <meta property="og:site_name" content="Tukur Solutions">
-  <meta property="og:title" content="Tukur Solutions — Diseño UX/UI y soluciones digitales">
-  <meta property="og:description" content="Estudio digital en Guatemala. Diseño UX/UI, sitios web, sistemas y automatizaciones a la medida.">
+  <meta property="og:title" content="Tukur Solutions — Páginas web, sistemas y datos">
+  <meta property="og:description" content="Estudio digital en Guatemala. Creamos páginas web, herramientas para organizar el trabajo y reportes de datos fáciles de entender.">
   <meta property="og:url" content="https://tukursolutions.com/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Tukur Solutions — Diseño UX/UI y soluciones digitales">
-  <meta name="twitter:description" content="Estudio digital en Guatemala. Diseño UX/UI, sitios web, sistemas y automatizaciones a la medida.">
+  <meta name="twitter:title" content="Tukur Solutions — Páginas web, sistemas y datos">
+  <meta name="twitter:description" content="Estudio digital en Guatemala. Creamos páginas web, herramientas para organizar el trabajo y reportes de datos fáciles de entender.">
   <link rel="icon" type="image/png" href="assets/tukur-logo-original.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,7 +149,7 @@
     .screen-hero .screen-layout { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: clamp(18px, 4vw, 56px); }
     .screen-hero h1 { max-width: 690px; font-size: clamp(50px, 6.3vw, 88px); }
     .hero-stage {
-      position: relative; width: min(100%, 590px); aspect-ratio: 1; justify-self: center;
+      position: relative; width: min(100%, 540px); aspect-ratio: 1; justify-self: center;
       display: grid; place-items: center; isolation: isolate;
     }
     .hero-stage::before, .hero-stage::after {
@@ -157,42 +157,20 @@
       content: ""; pointer-events: none; transform: translate(-50%, -50%);
     }
     .hero-stage::before {
-      width: 88%; border: 1px dashed color-mix(in srgb, var(--accent) 44%, transparent);
+      width: 90%; border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
     }
     .hero-stage::after {
-      width: 70%; border: 1px solid color-mix(in srgb, var(--accent) 37%, transparent);
-      box-shadow: 0 0 0 24px rgb(40 88 204 / .035), 0 0 0 62px rgb(40 88 204 / .025);
-      z-index: 4;
+      width: 72%; border: 1px solid color-mix(in srgb, var(--accent) 15%, var(--line));
+      background: var(--paper-soft); z-index: 0;
     }
-    .hero-shader {
-      position: absolute; z-index: 0; inset: 8%; overflow: hidden; border-radius: 50%;
-      opacity: 1; background-color: var(--night);
-      background-image: url("assets/truchet-ice.svg"); background-position: 0 0; background-size: 118px 118px;
-      mask-image: radial-gradient(circle, transparent 0 36%, #000 43% 77%, transparent 84%);
-      transition: transform .8s var(--ease);
-    }
-    .hero-stage:hover .hero-shader { transform: scale(1.035); }
-    .hero-gear { position: absolute; z-index: 1; width: 78%; height: auto; overflow: visible; }
-    .hero-gear-rotor { transform-origin: 300px 300px; }
-    .hero-gear circle, .hero-gear line, .hero-gear rect {
-      fill: none; stroke: color-mix(in srgb, var(--accent) 43%, var(--line));
-      stroke-width: 1.5; vector-effect: non-scaling-stroke;
-    }
-    .hero-gear .gear-accent { stroke: color-mix(in srgb, var(--accent) 72%, var(--line)); stroke-width: 2; }
     .hero-logo {
-      position: relative; z-index: 2; display: grid; width: 43%; aspect-ratio: 422 / 497;
+      position: relative; z-index: 1; display: grid; width: 54%; aspect-ratio: 422 / 497;
       place-items: center;
     }
     .hero-logo img {
       display: block; width: 100%; height: 100%; object-fit: contain;
-      filter: drop-shadow(0 12px 15px rgb(24 34 48 / .16)); transition: transform .65s var(--ease);
+      filter: drop-shadow(0 10px 14px rgb(24 34 48 / .1));
     }
-    .hero-stage:hover .hero-logo img { transform: scale(1.035); }
-    .hero-stage-note {
-      position: absolute; z-index: 5; right: 3%; bottom: 8%; left: 3%; display: flex;
-      align-items: center; justify-content: space-between; color: var(--muted); font-size: 13px;
-    }
-    .hero-stage-note span:last-child { color: var(--accent-deep); font-weight: 600; }
 
     .screen-services { overflow: hidden; background: var(--paper-soft); }
     .services-wrap { display: flex; flex-direction: column; justify-content: center; }
@@ -216,12 +194,9 @@
     .service-card h3 { margin: 0 0 9px; color: var(--ink); font-size: clamp(19px, 2vw, 24px); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
     .service-card p { max-width: 36ch; margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.65; }
     .service-detail { margin-top: auto; color: var(--accent-deep); font-size: 13px; font-weight: 600; }
-    .services-note { margin: 21px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-
     .screen-process { background: var(--paper); }
     .screen-process .screen-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
     .screen-process h2 { max-width: 530px; }
-    .process-note { max-width: 490px; padding: 15px 18px; border-left: 2px solid var(--accent); background: var(--paper-soft); color: var(--muted); font-size: 14px; line-height: 1.6; }
     .process-flow { position: relative; display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
     .process-flow::before, .process-flow::after { position: absolute; top: 30px; bottom: 30px; left: 22px; width: 1px; content: ""; }
     .process-flow::before { background: var(--line); }
@@ -233,12 +208,13 @@
       transition: border-color .3s ease, background .3s ease, color .3s ease, transform .4s var(--ease);
     }
     .process-marker svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
-    .process-step-copy > span { color: var(--accent-deep); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+    .process-step-copy > span { color: var(--accent-deep); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
     .process-step h3 { margin: 2px 0 3px; color: var(--ink); font-size: 19px; font-weight: 700; line-height: 1.25; }
     .process-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
     .process-step:hover .process-marker { transform: scale(1.08); border-color: var(--accent); background: var(--accent); color: #fff; }
 
     .screen-demo { background: var(--paper-soft); }
+    .screen-demo .screen-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
     .screen-demo h2 { max-width: 510px; }
     .demo-disclaimer { padding-left: 13px; border-left: 2px solid var(--line); color: var(--muted); font-size: 13px !important; }
     .system-demo {
@@ -252,46 +228,76 @@
     .system-demo-brand { display: flex; align-items: center; gap: 9px; color: var(--ink); }
     .system-demo-brand > span { display: grid; width: 28px; height: 28px; place-items: center; background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; }
     .system-demo-brand strong { font-size: 14px; font-weight: 700; }
-    .system-demo-brand small { margin-left: 5px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
-    .demo-avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: var(--paper-soft); color: var(--accent-deep); font-size: 11px; font-weight: 700; }
+    .system-demo-brand small { margin-left: 5px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+    .demo-avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: var(--paper-soft); color: var(--accent-deep); font-size: 12px; font-weight: 700; }
     .system-demo-body { display: grid; min-height: 410px; grid-template-columns: 150px minmax(0, 1fr); }
     .system-demo-sidebar { padding: 25px 12px; border-right: 1px solid var(--line); background: #fff; }
-    .demo-sidebar-title { display: block; margin: 0 0 16px 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .05em; }
-    .demo-menu-item { display: flex; min-height: 38px; align-items: center; gap: 9px; margin-bottom: 5px; padding: 0 9px; color: var(--muted); font-size: 12px; font-weight: 600; }
-    .demo-menu-active { background: #eef3ff; color: var(--accent-deep); }
+    .demo-sidebar-title { display: block; margin: 0 0 16px 8px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .05em; }
+    .demo-menu-item {
+      display: flex; width: 100%; min-height: 40px; align-items: center; gap: 9px; margin-bottom: 5px;
+      padding: 0 9px; border: 0; background: transparent; color: var(--muted); font: inherit;
+      font-size: 12px; font-weight: 600; text-align: left; cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .demo-menu-item:hover, .demo-menu-item[aria-pressed="true"] { background: #eef3ff; color: var(--accent-deep); }
+    .demo-menu-item:focus-visible, .demo-step-button:focus-visible, .demo-view-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .demo-menu-dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: currentColor; }
-    .demo-count { display: grid; width: 20px; height: 20px; place-items: center; margin-left: auto; background: #fff; font-size: 11px; }
+    .demo-count { display: grid; width: 20px; height: 20px; place-items: center; margin-left: auto; background: #fff; font-size: 12px; }
     .system-demo-main { min-width: 0; padding: clamp(18px, 2.2vw, 28px); }
     .demo-breadcrumb { margin-bottom: 20px; color: var(--muted); font-size: 12px; font-weight: 500; }
     .demo-breadcrumb span { margin: 0 7px; color: var(--line); }
     .demo-heading-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .demo-heading-row h3 { margin: 0 0 5px; color: var(--ink); font-size: clamp(18px, 2vw, 23px); font-weight: 700; letter-spacing: -.03em; }
     .demo-heading-row p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
-    .demo-status { flex: 0 0 auto; padding: 6px 8px; background: #edf2ff; color: var(--accent-deep); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .demo-status { flex: 0 0 auto; padding: 6px 8px; background: var(--paper-strong); color: var(--accent-deep); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
     .demo-progress-heading { display: flex; justify-content: space-between; gap: 12px; margin: 27px 0 14px; color: var(--ink); font-size: 12px; }
     .demo-progress-heading strong { font-weight: 700; }
     .demo-progress-heading span { color: var(--muted); font-weight: 600; }
     .demo-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0 0 21px; padding: 0; list-style: none; }
     .demo-step { position: relative; display: grid; min-width: 0; justify-items: start; gap: 8px; color: var(--muted); }
     .demo-step:not(:last-child)::after { position: absolute; top: 14px; left: 30px; width: calc(100% - 22px); height: 1px; background: var(--line); content: ""; transition: background .35s ease; }
-    .demo-step > span { position: relative; z-index: 1; display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); font-size: 11px; font-weight: 700; transition: border-color .35s ease, background .35s ease, color .35s ease, transform .35s var(--ease); }
-    .demo-step strong { font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .demo-step-button { display: grid; justify-items: start; gap: 8px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .demo-step-button > span { position: relative; z-index: 1; display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); font-size: 12px; font-weight: 700; transition: border-color .35s ease, background .35s ease, color .35s ease, transform .35s var(--ease); }
+    .demo-step-button strong { max-width: 5.5em; font-size: 12px; font-weight: 600; line-height: 1.2; white-space: normal; }
     .demo-step.is-done { color: var(--accent-deep); }
     .demo-step.is-done:not(:last-child)::after { background: var(--accent); }
-    .demo-step.is-done > span, .demo-step.is-current > span { border-color: var(--accent); background: var(--accent); color: #fff; }
-    .demo-step.is-current > span { transform: scale(1.1); box-shadow: 0 0 0 4px rgb(40 88 204 / .12); }
-    .demo-step.is-current strong { color: var(--ink); }
+    .demo-step.is-done .demo-step-button > span, .demo-step.is-current .demo-step-button > span { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .demo-step.is-current .demo-step-button > span { transform: scale(1.1); box-shadow: 0 0 0 4px rgb(40 88 204 / .12); }
+    .demo-step.is-current .demo-step-button strong { color: var(--ink); }
     .demo-activity { display: flex; min-height: 58px; align-items: center; gap: 11px; margin-bottom: 17px; padding: 10px 12px; border-left: 2px solid var(--accent); background: var(--paper-soft); }
     .demo-activity-icon { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; background: #fff; color: var(--accent-deep); font-size: 15px; font-weight: 700; }
     .demo-activity p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .demo-advance { min-height: 44px; padding: 10px 13px; font-size: 12px; }
+    .demo-controls { display: flex; align-items: center; gap: 9px; }
+    .demo-back { min-height: 44px; padding: 10px 13px; font-size: 12px; }
+    .demo-back:disabled { color: var(--muted); background: var(--paper-strong); cursor: not-allowed; }
     .demo-advance > span:last-child { display: inline-block; font-size: 17px; transition: transform .25s var(--ease); }
     .demo-advance:hover > span:last-child { transform: translateX(4px); }
+    .demo-panel[hidden] { display: none; }
+    .demo-panel { animation: scene-in .28s var(--ease) both; }
+    .demo-list { display: grid; gap: 10px; margin: 22px 0; padding: 0; list-style: none; }
+    .demo-list li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); }
+    .demo-list li[data-task-state="Listo"] .demo-list-icon { background: var(--paper-strong); color: var(--accent-deep); }
+    .demo-list-icon { display: grid; width: 28px; height: 28px; place-items: center; background: var(--paper-soft); color: var(--accent-deep); font-size: 14px; font-weight: 700; }
+    .demo-list strong { color: var(--ink); font-size: 12px; }
+    .demo-list small { color: var(--muted); font-size: 12px; }
+    .demo-list-status { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .demo-view-link { min-height: 42px; padding: 9px 0; border: 0; background: transparent; color: var(--accent-deep); font: inherit; font-size: 13px; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .demo-report-note { margin: 0 0 18px; color: var(--muted); font-size: 12px; }
+    .demo-chart { display: grid; gap: 17px; margin: 25px 0 20px; padding: 0; list-style: none; }
+    .demo-chart li { display: grid; grid-template-columns: 85px minmax(0, 1fr) 24px; align-items: center; gap: 12px; color: var(--ink); font-size: 12px; }
+    .demo-chart-track { display: block; height: 9px; overflow: hidden; background: var(--paper-soft); }
+    .demo-chart-track span { display: block; width: var(--bar-width); height: 100%; background: var(--accent); transform-origin: left; animation: bar-grow .7s var(--ease) both; }
+    .demo-chart li[data-chart-state="En curso"] .demo-chart-track span { background: var(--accent-deep); }
+    .demo-chart li[data-chart-state="Pendiente"] .demo-chart-track span { background: var(--muted); }
+    .demo-chart li:nth-child(2) .demo-chart-track span { animation-delay: .08s; }
+    .demo-chart li:nth-child(3) .demo-chart-track span { animation-delay: .16s; }
     .screen.is-entered .system-demo { animation: scene-reveal .95s var(--ease) both; }
 
     .screen-design { background: var(--night); color: #fff; }
     .screen-design h2 { color: #fff; }
-    .screen-design h2, .screen-build h2 { font-size: clamp(42px, 4.8vw, 62px); }
+    .screen-design h2 { max-width: 590px; font-size: clamp(32px, 4vw, 52px); }
+    .screen-build h2 { font-size: clamp(42px, 4.8vw, 62px); }
     .screen-design .screen-copy > p { color: var(--night-soft); }
     .screen-design .next-screen { color: var(--paper-strong); }
     .screen-build { background: var(--paper); }
@@ -316,6 +322,22 @@
       position: absolute; inset: 0; border: 1px solid rgb(255 255 255 / .08);
       content: ""; pointer-events: none;
     }
+    .fipq-preview::before {
+      position: absolute; z-index: 1; inset: 0; background: color-mix(in srgb, var(--night) 70%, transparent);
+      content: ""; pointer-events: none;
+    }
+    .fipq-preview-nav {
+      position: absolute; z-index: 2; top: 17px; right: 20px; left: 20px;
+      display: flex; justify-content: flex-end; gap: 22px; color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: .08em;
+    }
+    .fipq-preview-title {
+      position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 26px; color: #fff;
+      font-size: clamp(29px, 4.5vw, 54px); font-weight: 700; line-height: .88;
+      letter-spacing: -.075em; text-align: center; text-transform: lowercase;
+    }
+    .fipq-preview-title small { margin-top: 7px; font-size: .49em; font-weight: 700; }
     .preview-window img {
       display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
       transform: scale(1.025); transition: transform .75s var(--ease);
@@ -365,11 +387,8 @@
     .js .motion-control { display: inline-flex; }
     .motion-control svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; }
     .screen.is-entered .screen-copy { animation: scene-in .7s var(--ease) both; }
-    .screen.is-entered .hero-stage::before,
-    .screen.is-entered .hero-stage::after { animation: orbit-arrive .9s var(--ease) both; }
-    .screen.is-entered .hero-shader { animation: shader-appear .8s var(--ease) both, shader-drift 18s linear infinite; }
-    .screen.is-entered .hero-gear-rotor { animation: gear-settle 1.35s var(--ease) both; }
-    .screen.is-entered .hero-logo img { animation: logo-arrive .8s var(--ease) .16s both; }
+    .screen.is-entered .hero-stage::before { animation: ring-in .8s var(--ease) both; }
+    .screen.is-entered .hero-logo img { animation: logo-arrive .6s var(--ease) .08s both; }
     .screen.is-entered .services-intro { animation: scene-in .7s var(--ease) both; }
     .screen.is-entered .service-card { animation: card-rise .72s var(--ease) both; }
     .screen.is-entered .service-card:nth-child(2) { animation-delay: .12s; }
@@ -390,14 +409,8 @@
     .screen.is-entered .project-preview { animation: scene-reveal .95s var(--ease) both; }
     .screen.is-entered .preview-window img { animation: preview-settle .9s var(--ease) both; }
 
-    @keyframes orbit-arrive {
-      from { opacity: .35; transform: translate(-50%, -50%) rotate(-18deg); }
-      to { opacity: 1; transform: translate(-50%, -50%) rotate(0); }
-    }
-    @keyframes shader-appear { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes shader-drift { to { background-position: 118px 118px; } }
+    @keyframes ring-in { from { opacity: .25; } to { opacity: 1; } }
     @keyframes contact-ring-arrive { from { opacity: .35; transform: rotate(-18deg); } to { opacity: 1; transform: rotate(0); } }
-    @keyframes gear-settle { from { opacity: .45; transform: rotate(-18deg); } to { opacity: 1; transform: rotate(0); } }
     @keyframes scene-in { from { opacity: .45; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes scene-reveal { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
     @keyframes logo-arrive { from { opacity: .25; transform: scale(.84) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
@@ -405,6 +418,7 @@
     @keyframes icon-draw { from { opacity: .4; transform: scale(.75); } to { opacity: 1; transform: scale(1); } }
     @keyframes path-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
     @keyframes process-step-in { from { opacity: .3; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     @keyframes preview-settle { from { transform: scale(1.075); } to { transform: scale(1.025); } }
 
     @media (max-width: 980px) {
@@ -415,7 +429,9 @@
       .screen-layout { gap: 36px; }
       .screen-hero .screen-layout { gap: 18px; }
       .system-demo-body { grid-template-columns: 1fr; }
-      .system-demo-sidebar { display: none; }
+      .system-demo-sidebar { display: flex; align-items: center; gap: 4px; overflow-x: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .demo-sidebar-title { display: none; }
+      .demo-menu-item { width: auto; flex: 0 0 auto; margin: 0; }
       .screen h1, .screen h2 { font-size: clamp(40px, 5.4vw, 64px); }
       .screen-hero h1 { font-size: clamp(48px, 6.2vw, 76px); }
       .screen-design h2, .screen-build h2 { font-size: clamp(40px, 4.8vw, 58px); }
@@ -451,6 +467,9 @@
       .demo-breadcrumb { margin-bottom: 15px; }
       .demo-progress-heading { margin-top: 19px; }
       .demo-steps { margin-bottom: 16px; }
+      .demo-step { justify-items: center; text-align: center; }
+      .demo-step-button { justify-items: center; }
+      .demo-step-button strong { max-width: 4.2em; }
       .demo-activity { padding: 9px; }
       .screen-hero { align-content: center; }
       .screen-hero .screen-layout { gap: 10px; }
@@ -463,21 +482,19 @@
       .service-card-top { margin-bottom: 12px; }
       .service-icon { width: 42px; height: 42px; }
       .service-card p { max-width: none; margin-bottom: 12px; }
-      .services-note { margin-top: 16px; }
       .screen h1, .screen h2 { margin-bottom: 14px; font-size: clamp(40px, 10.5vw, 58px); }
       .screen-hero h1 { max-width: 580px; font-size: clamp(46px, 12vw, 66px); }
-      .screen-design h2, .screen-build h2 { font-size: clamp(37px, 9.6vw, 54px); }
+      .screen-design h2 { font-size: clamp(30px, 8.5vw, 44px); }
+      .screen-build h2 { font-size: clamp(37px, 9.6vw, 54px); }
       .screen-copy > p { margin-bottom: 20px; font-size: 17px; }
       .actions { gap: 10px; }
       .button { min-height: 48px; padding: 12px 14px; }
       .next-screen { margin-top: 16px; }
       .hero-stage { width: min(100%, 410px); margin: -10px auto 0; }
-      .hero-stage-note { bottom: 5%; font-size: 12px; }
       .process-flow { margin-top: 3px; }
       .process-step { grid-template-columns: 42px 1fr; gap: 14px; padding: 10px 0; }
       .process-marker { width: 42px; height: 42px; }
       .process-flow::before, .process-flow::after { left: 20px; }
-      .process-note { font-size: 14px; }
       .project-preview { width: 100%; }
       .project-meta { align-items: center; flex-direction: row; flex-wrap: wrap; }
       .preview-bar { min-height: 40px; padding-inline: 10px; font-size: 12px; }
@@ -497,7 +514,6 @@
       .screen { padding-top: calc(var(--header-height) + 34px); }
       .screen-hero .screen-layout { gap: 0; }
       .hero-stage { width: min(100%, 350px); }
-      .hero-stage-note { right: 1%; left: 1%; font-size: 11px; }
       .contact-layout { width: calc(100% - 36px); }
       .contact-footer { right: 18px; left: 18px; }
       .motion-control { width: 44px; height: 44px; }
@@ -509,8 +525,6 @@
         transition-duration: .01ms !important; scroll-behavior: auto !important;
       }
       html:not(.motion-on) .hero-stage::before,
-      html:not(.motion-on) .hero-gear-rotor,
-      html:not(.motion-on) .hero-shader,
       html:not(.motion-on) .contact-mark::after { animation: none; }
     }
     html.motion-off { scroll-behavior: auto; scroll-snap-type: none; }
@@ -550,8 +564,8 @@
     <section class="screen screen-hero" id="inicio" aria-labelledby="hero-title" data-chapter>
       <div class="screen-layout shell">
         <div class="screen-copy">
-          <h1 id="hero-title">Convertimos ideas en <span>soluciones digitales útiles.</span></h1>
-          <p>Somos un estudio digital de Guatemala. Diseñamos experiencias UX/UI y construimos sitios web, sistemas y automatizaciones a la medida para negocios y organizaciones.</p>
+          <h1 id="hero-title">Páginas web y <span>herramientas para trabajar mejor.</span></h1>
+          <p>Somos un estudio digital de Guatemala. Creamos sitios web, sistemas para organizar tareas y reportes fáciles de entender a partir de tus datos.</p>
           <div class="actions">
             <a class="button button-primary" href="#servicios">Explorar servicios
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
@@ -560,26 +574,7 @@
           </div>
         </div>
         <div class="hero-stage" aria-hidden="true">
-          <div class="hero-shader"></div>
-          <svg class="hero-gear" viewBox="0 0 600 600">
-            <g class="hero-gear-rotor">
-              <circle cx="300" cy="300" r="266"/>
-              <circle class="gear-accent" cx="300" cy="300" r="226"/>
-              <circle cx="300" cy="300" r="184"/>
-              <g>
-                <line x1="300" y1="34" x2="300" y2="74"/>
-                <line x1="300" y1="526" x2="300" y2="566"/>
-                <line x1="34" y1="300" x2="74" y2="300"/>
-                <line x1="526" y1="300" x2="566" y2="300"/>
-                <line x1="112" y1="112" x2="141" y2="141"/>
-                <line x1="459" y1="459" x2="488" y2="488"/>
-                <line x1="488" y1="112" x2="459" y2="141"/>
-                <line x1="141" y1="459" x2="112" y2="488"/>
-              </g>
-            </g>
-          </svg>
           <div class="hero-logo"><img src="assets/tukur-logo-original.png" alt="" width="422" height="497" fetchpriority="high"></div>
-          <div class="hero-stage-note"><span>De la idea al producto digital</span><span>Deslizá para seguir ↓</span></div>
         </div>
       </div>
     </section>
@@ -587,8 +582,8 @@
     <section class="screen screen-services" id="servicios" aria-labelledby="services-title" data-chapter>
       <div class="services-wrap shell">
         <div class="services-intro">
-          <h2 id="services-title">Diseño y tecnología para resolver necesidades reales.</h2>
-          <p>Trabajamos con negocios, profesionales y organizaciones que necesitan comunicar mejor su oferta, ordenar un proceso o llevar una idea a digital. Primero entendemos el problema; después, qué conviene diseñar y construir.</p>
+          <h2 id="services-title">Soluciones digitales para comunicar, organizar y decidir.</h2>
+          <p>Ayudamos a negocios y organizaciones a presentar su trabajo, ordenar tareas y entender mejor su información.</p>
         </div>
         <div class="services-grid">
           <article class="service-card">
@@ -598,9 +593,9 @@
                 <svg viewBox="0 0 48 48"><rect x="6" y="7" width="36" height="26" rx="2"/><path d="M14 41h20M24 33v8M13 16h13M13 22h8M31 18l3 3 6-7"/></svg>
               </span>
             </div>
-            <h3>Diseño UX/UI</h3>
-            <p>Investigamos necesidades, ordenamos flujos y prototipamos interfaces antes de programar.</p>
-            <span class="service-detail">Experiencias claras, pensadas para personas.</span>
+            <h3>Diseño de pantallas</h3>
+            <p>Ordenamos la información y diseñamos cada pantalla para que sea fácil de entender y usar.</p>
+            <span class="service-detail">Más claridad para tus clientes.</span>
           </article>
           <article class="service-card">
             <div class="service-card-top">
@@ -609,9 +604,9 @@
                 <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="2"/><path d="M5 17h38M12 12.5h.1M17 12.5h.1M13 24h22M13 30h15M13 36h19"/></svg>
               </span>
             </div>
-            <h3>Sitios web</h3>
-            <p>Diseñamos y desarrollamos sitios responsivos que comunican tu propuesta y facilitan el siguiente paso.</p>
-            <span class="service-detail">Identidad, contenido y navegación en sintonía.</span>
+            <h3>Páginas web</h3>
+            <p>Creamos sitios que muestran tu trabajo y facilitan que tus clientes te contacten.</p>
+            <span class="service-detail">Listas para móvil y computadora.</span>
           </article>
           <article class="service-card">
             <div class="service-card-top">
@@ -620,21 +615,19 @@
                 <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="5"/><path d="M24 3v8M24 37v8M3 24h8M37 24h8M9 9l6 6M33 33l6 6M39 9l-6 6M15 33l-6 6"/></svg>
               </span>
             </div>
-            <h3>Sistemas y automatización</h3>
-            <p>Creamos herramientas digitales a medida para organizar información y simplificar tareas repetitivas.</p>
-            <span class="service-detail">El alcance se define según cada proceso.</span>
+            <h3>Sistemas y datos</h3>
+            <p>Organizamos tareas y convertimos datos de tu negocio en reportes fáciles de leer.</p>
+            <span class="service-detail">El alcance se acuerda contigo.</span>
           </article>
         </div>
-        <p class="services-note">De una primera idea a una solución digital en uso, trabajamos contigo en cada decisión.</p>
       </div>
     </section>
 
     <section class="screen screen-process" id="proceso" aria-labelledby="process-title" data-chapter>
       <div class="screen-layout shell">
         <div class="screen-copy">
-          <h2 id="process-title">Un camino claro, contigo en cada decisión.</h2>
-          <p>Primero entendemos el problema. Después definimos qué construir y comprobamos que la solución sea fácil de usar.</p>
-          <div class="process-note">La IA nos ayuda a explorar y construir con agilidad. El criterio sobre el producto, el diseño y las prioridades sigue siendo humano.</div>
+          <h2 id="process-title">Un proceso simple, paso a paso.</h2>
+          <p>Primero escuchamos lo que necesitas. Luego acordamos qué resolver, diseñamos cómo funcionará y lo ponemos en marcha.</p>
           <a class="next-screen" href="#demo">Probar una demo
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
           </a>
@@ -642,19 +635,19 @@
         <ol class="process-flow" aria-label="Etapas de trabajo de Tukur Solutions">
           <li class="process-step">
             <span class="process-marker" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10h5M10.5 7.5v5"/></svg></span>
-            <div class="process-step-copy"><span>PASO 01</span><h3>Entender</h3><p>Personas, contexto y necesidad.</p></div>
+            <div class="process-step-copy"><span>PASO 01</span><h3>Entender</h3><p>A quién ayudamos y qué necesita.</p></div>
           </li>
           <li class="process-step">
             <span class="process-marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6M9 12h6M9 15h3"/></svg></span>
-            <div class="process-step-copy"><span>PASO 02</span><h3>Definir</h3><p>Alcance, prioridades y tecnología.</p></div>
+            <div class="process-step-copy"><span>PASO 02</span><h3>Definir</h3><p>Qué vamos a resolver y qué va primero.</p></div>
           </li>
           <li class="process-step">
             <span class="process-marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 9h8M8 12h5M8 15h7"/><circle cx="17" cy="17" r="3"/></svg></span>
-            <div class="process-step-copy"><span>PASO 03</span><h3>Diseñar</h3><p>Estructura, interfaz y prototipo.</p></div>
+            <div class="process-step-copy"><span>PASO 03</span><h3>Diseñar</h3><p>Organizamos la información y las pantallas.</p></div>
           </li>
           <li class="process-step">
             <span class="process-marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/><circle cx="12" cy="12" r="10"/></svg></span>
-            <div class="process-step-copy"><span>PASO 04</span><h3>Construir</h3><p>Desarrollo, revisión y puesta en marcha.</p></div>
+            <div class="process-step-copy"><span>PASO 04</span><h3>Construir</h3><p>Programamos, revisamos y ponemos en marcha.</p></div>
           </li>
         </ol>
       </div>
@@ -663,41 +656,72 @@
     <section class="screen screen-demo" id="demo" aria-labelledby="demo-title" data-chapter>
       <div class="screen-layout shell">
         <div class="screen-copy">
-          <h2 id="demo-title">Un sistema claro se entiende al usarlo.</h2>
-          <p>Probá este prototipo: una solicitud avanza por definición, diseño y desarrollo hasta quedar lista. Así se puede hacer visible un proceso antes de convertirlo en producto.</p>
-          <p class="demo-disclaimer">Prototipo interactivo de muestra; no corresponde a un sistema publicado para un cliente.</p>
+          <h2 id="demo-title">Mira cómo avanza un proyecto.</h2>
+          <p>Explora un ejemplo de cómo se organiza una solicitud, cómo se trabaja en un proyecto y cómo se resumen sus avances.</p>
+          <p class="demo-disclaimer">Demostración interactiva con datos ficticios; no es un sistema actualmente usado por un cliente.</p>
           <a class="next-screen" href="#trabajo">Ver trabajo publicado
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
           </a>
         </div>
-        <div class="system-demo" role="group" aria-label="Prototipo interactivo de seguimiento de una solicitud">
+        <div class="system-demo" role="group" aria-label="Demostración interactiva de herramientas digitales">
           <div class="system-demo-topbar">
-            <div class="system-demo-brand"><span aria-hidden="true">T</span><strong>Flujo</strong><small>PROTOTIPO</small></div>
+            <div class="system-demo-brand"><span aria-hidden="true">T</span><strong>Tukur</strong><small>DATOS FICTICIOS</small></div>
             <span class="demo-avatar" aria-hidden="true">TS</span>
           </div>
           <div class="system-demo-body">
-            <aside class="system-demo-sidebar" aria-hidden="true">
-              <span class="demo-sidebar-title">ESPACIO DE TRABAJO</span>
-              <span class="demo-menu-item demo-menu-active"><span class="demo-menu-dot"></span>Solicitudes<span class="demo-count">03</span></span>
-              <span class="demo-menu-item"><span class="demo-menu-dot"></span>Proyectos</span>
-              <span class="demo-menu-item"><span class="demo-menu-dot"></span>Reportes</span>
-            </aside>
+            <nav class="system-demo-sidebar" aria-label="Secciones de la demostración">
+              <span class="demo-sidebar-title">EXPLORA</span>
+              <button class="demo-menu-item" type="button" data-demo-view="solicitudes" aria-pressed="true"><span class="demo-menu-dot" aria-hidden="true"></span>Solicitudes<span class="demo-count">01</span></button>
+              <button class="demo-menu-item" type="button" data-demo-view="proyectos" aria-pressed="false"><span class="demo-menu-dot" aria-hidden="true"></span>Proyectos</button>
+              <button class="demo-menu-item" type="button" data-demo-view="reportes" aria-pressed="false"><span class="demo-menu-dot" aria-hidden="true"></span>Reportes</button>
+            </nav>
             <div class="system-demo-main">
-              <div class="demo-breadcrumb">Solicitudes <span>/</span> SOL-024</div>
-              <div class="demo-heading-row">
-                <div><h3>Nuevo sitio web</h3><p>Solicitud de ejemplo · Actualizada hoy</p></div>
-                <span class="demo-status" id="demo-current-status">RECIBIDA</span>
-              </div>
-              <div class="demo-progress-heading"><strong>Progreso del proyecto</strong><span id="demo-progress-count">01 / 05</span></div>
-              <ol class="demo-steps" aria-label="Etapas de la solicitud">
-                <li class="demo-step is-current" data-demo-step aria-current="step"><span>01</span><strong>Recibida</strong></li>
-                <li class="demo-step" data-demo-step><span>02</span><strong>Definición</strong></li>
-                <li class="demo-step" data-demo-step><span>03</span><strong>Diseño</strong></li>
-                <li class="demo-step" data-demo-step><span>04</span><strong>Desarrollo</strong></li>
-                <li class="demo-step" data-demo-step><span>05</span><strong>Lista</strong></li>
-              </ol>
-              <div class="demo-activity"><span class="demo-activity-icon" aria-hidden="true">↗</span><p id="demo-message" aria-live="polite">Solicitud registrada. El equipo empieza por entender la necesidad.</p></div>
-              <button class="button button-primary demo-advance" id="demo-advance" type="button"><span class="demo-button-label">Avanzar solicitud</span><span aria-hidden="true">→</span></button>
+              <section class="demo-panel" data-demo-panel="solicitudes" aria-label="Seguimiento de solicitud">
+                <div class="demo-breadcrumb">Solicitud <span>/</span> #024</div>
+                <div class="demo-heading-row">
+                  <div><h3>Nuevo sitio web</h3><p>Ejemplo de solicitud de un cliente</p></div>
+                  <span class="demo-status" id="demo-current-status">RECIBIDA</span>
+                </div>
+                <div class="demo-progress-heading"><strong>Avance de la solicitud</strong><span id="demo-progress-count">1 de 5</span></div>
+                <ol class="demo-steps" aria-label="Etapas de la solicitud">
+                  <li class="demo-step is-current" data-demo-step aria-current="step"><button class="demo-step-button" type="button" aria-label="Ver etapa: Recibida"><span>01</span><strong>Nueva</strong></button></li>
+                  <li class="demo-step" data-demo-step><button class="demo-step-button" type="button" aria-label="Ver etapa: Definición"><span>02</span><strong>Definir</strong></button></li>
+                  <li class="demo-step" data-demo-step><button class="demo-step-button" type="button" aria-label="Ver etapa: Diseño"><span>03</span><strong>Diseño</strong></button></li>
+                  <li class="demo-step" data-demo-step><button class="demo-step-button" type="button" aria-label="Ver etapa: Desarrollo"><span>04</span><strong>En curso</strong></button></li>
+                  <li class="demo-step" data-demo-step><button class="demo-step-button" type="button" aria-label="Ver etapa: Lista"><span>05</span><strong>Lista</strong></button></li>
+                </ol>
+                <div class="demo-activity"><span class="demo-activity-icon" aria-hidden="true">↗</span><p id="demo-message" aria-live="polite">Solicitud registrada. Ahora revisamos qué necesitas.</p></div>
+                <div class="demo-controls">
+                  <button class="button demo-back" id="demo-back" type="button" disabled>Etapa anterior</button>
+                  <button class="button button-primary demo-advance" id="demo-advance" type="button"><span class="demo-button-label">Avanzar etapa</span><span aria-hidden="true">→</span></button>
+                </div>
+              </section>
+              <section class="demo-panel" data-demo-panel="proyectos" aria-label="Vista de proyectos" hidden>
+                <div class="demo-breadcrumb">Proyectos <span>/</span> Ejemplo</div>
+                <div class="demo-heading-row">
+                  <div><h3>Nuevo sitio web</h3><p>Un vistazo a las tareas y sus avances</p></div>
+                  <span class="demo-status">EN CURSO</span>
+                </div>
+                <ul class="demo-list" aria-label="Tareas del proyecto de ejemplo">
+                  <li data-demo-task data-task-state="Pendiente"><span class="demo-list-icon" aria-hidden="true">01</span><div><strong>Definir el contenido</strong><br><small>Acordar la información del sitio</small></div><span class="demo-list-status" data-task-status>Pendiente</span></li>
+                  <li data-demo-task data-task-state="Pendiente"><span class="demo-list-icon" aria-hidden="true">02</span><div><strong>Diseñar las pantallas</strong><br><small>Preparar cómo se verá cada sección</small></div><span class="demo-list-status" data-task-status>Pendiente</span></li>
+                  <li data-demo-task data-task-state="Pendiente"><span class="demo-list-icon" aria-hidden="true">03</span><div><strong>Publicar el sitio</strong><br><small>Dejarlo disponible para visitantes</small></div><span class="demo-list-status" data-task-status>Pendiente</span></li>
+                </ul>
+                <button class="demo-view-link" type="button" data-demo-view-target="solicitudes">Ver las etapas de la solicitud ↓</button>
+              </section>
+              <section class="demo-panel" data-demo-panel="reportes" aria-label="Vista de reportes" hidden>
+                <div class="demo-breadcrumb">Reportes <span>/</span> Ejemplo</div>
+                <div class="demo-heading-row">
+                  <div><h3>Tareas por estado</h3><p>Un resumen del mismo proyecto de ejemplo</p></div>
+                </div>
+                <p class="demo-report-note">Datos ficticios · El resumen cambia al avanzar las etapas</p>
+                <ul class="demo-chart" aria-label="Tareas del proyecto agrupadas por estado">
+                  <li data-chart-state="Listo"><span>Listas</span><span class="demo-chart-track"><span data-chart-bar style="--bar-width: 0%"></span></span><strong data-chart-count>0</strong></li>
+                  <li data-chart-state="En curso"><span>En curso</span><span class="demo-chart-track"><span data-chart-bar style="--bar-width: 0%"></span></span><strong data-chart-count>0</strong></li>
+                  <li data-chart-state="Pendiente"><span>Pendientes</span><span class="demo-chart-track"><span data-chart-bar style="--bar-width: 100%"></span></span><strong data-chart-count>3</strong></li>
+                </ul>
+                <p class="demo-report-note">Así se ve qué tareas terminaron y cuáles necesitan atención.</p>
+              </section>
             </div>
           </div>
         </div>
@@ -707,25 +731,27 @@
     <section class="screen screen-design" id="trabajo" aria-labelledby="design-title" data-chapter data-nav-target="#trabajo">
       <div class="screen-layout shell">
         <div class="screen-copy">
-          <h2 id="design-title">FIPQ: festival y editorial, en un mismo recorrido.</h2>
-          <p>La información del festival se dispersaba entre publicaciones. Diseñamos un sitio que reúne programa, identidad y Metáfora Editores, con una entrada clara para cada espacio.</p>
+          <h2 id="design-title">Festival Internacional de Poesía de Quetzaltenango</h2>
+          <p>Diseñamos una portada que conecta el festival con Metáfora Editores y guía a las personas hacia el manifiesto, el programa y el catálogo.</p>
           <a class="next-screen" href="#witchu">Ver el siguiente proyecto
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
           </a>
         </div>
         <div>
-          <a class="project-preview" href="https://fipquetzaltenango.org/" target="_blank" rel="noopener noreferrer" aria-label="Abrir el sitio en vivo de FIPQ y Metáfora Editores en una pestaña nueva">
+          <a class="project-preview" href="https://fipquetzaltenango.org/" target="_blank" rel="noopener noreferrer" aria-label="Abrir el sitio del Festival Internacional de Poesía de Quetzaltenango en una pestaña nueva">
             <span class="preview-bar">
               <span class="preview-domain">fipquetzaltenango.org</span>
               <span class="preview-action">Abrir sitio en vivo
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg>
               </span>
             </span>
-            <span class="preview-window">
-              <img src="assets/fipq-captura-interior.webp" alt="Pantalla de inicio del FIPQ, con accesos al festival y a Metáfora Editores" width="1265" height="711" loading="lazy" decoding="async">
+            <span class="preview-window fipq-preview" aria-hidden="true">
+              <img src="assets/fipq-portada-actual.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async">
+              <span class="fipq-preview-nav"><span>FESTIVAL</span><span>EDITORIAL</span></span>
+              <span class="fipq-preview-title"><span>festival</span><span>internacional</span><span>de poesía</span><small>de quetzaltenango</small></span>
             </span>
           </a>
-          <div class="project-meta"><strong>FIPQ + Metáfora Editores</strong><span>UX/UI · Arquitectura de información · Sitio publicado</span></div>
+          <div class="project-meta"><strong>Festival Internacional de Poesía de Quetzaltenango</strong><span>Metáfora Editores · Sitio publicado</span></div>
         </div>
       </div>
     </section>
@@ -734,7 +760,7 @@
       <div class="screen-layout shell">
         <div class="screen-copy">
           <h2 id="build-title">Witchu: el trabajo de Luis, fácil de explorar.</h2>
-          <p>El portafolio organiza proyectos, servicios y contacto en una experiencia visual hecha para que cada visitante descubra su trabajo.</p>
+          <p>Reunimos sus proyectos, servicios y contacto en un portafolio visual para que cada visitante entienda qué hace y explore su trabajo.</p>
           <a class="next-screen" href="#contacto">Hablemos de tu proyecto
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
           </a>
@@ -751,7 +777,7 @@
               <img src="assets/witchu-captura-real.webp" alt="Portada del portafolio de Witchu con navegación a servicios, arte y contacto" width="1270" height="714" loading="lazy" decoding="async">
             </span>
           </a>
-          <div class="project-meta"><strong>Witchu · Luis Gómez</strong><span>UX/UI · Portafolio publicado</span></div>
+          <div class="project-meta"><strong>Witchu · Luis Gómez</strong><span>Portafolio publicado</span></div>
         </div>
       </div>
     </section>
@@ -844,22 +870,26 @@
     const demoAdvance = document.querySelector('#demo-advance');
     if (demoAdvance) {
       const demoSteps = Array.from(document.querySelectorAll('[data-demo-step]'));
+      const demoStepButtons = demoSteps.map((step) => step.querySelector('button'));
       const demoStatus = document.querySelector('#demo-current-status');
       const demoCount = document.querySelector('#demo-progress-count');
       const demoMessage = document.querySelector('#demo-message');
+      const demoBack = document.querySelector('#demo-back');
       const demoButtonLabel = demoAdvance.querySelector('.demo-button-label');
       const demoButtonArrow = demoAdvance.querySelector('[aria-hidden="true"]');
+      const demoTasks = Array.from(document.querySelectorAll('[data-demo-task]'));
+      const reportRows = Array.from(document.querySelectorAll('[data-chart-state]'));
       const demoStates = [
-        { label: 'Recibida', message: 'Solicitud registrada. El equipo empieza por entender la necesidad.' },
-        { label: 'Definición', message: 'Objetivo y alcance definidos para mantener claro el siguiente paso.' },
-        { label: 'Diseño', message: 'El flujo se revisa en un prototipo antes de empezar a programar.' },
-        { label: 'Desarrollo', message: 'La interfaz y las funciones se construyen y pasan a revisión.' },
-        { label: 'Lista', message: 'La solución queda lista para ponerse en marcha.' }
+        { label: 'Recibida', message: 'Solicitud registrada. Ahora revisamos qué necesitas.', tasks: ['Pendiente', 'Pendiente', 'Pendiente'] },
+        { label: 'Definición', message: 'Acordamos qué incluye el trabajo y qué va primero.', tasks: ['En curso', 'Pendiente', 'Pendiente'] },
+        { label: 'Diseño', message: 'Preparamos las pantallas y las revisamos antes de programar.', tasks: ['Listo', 'En curso', 'Pendiente'] },
+        { label: 'Desarrollo', message: 'Construimos la solución y comprobamos que funcione.', tasks: ['Listo', 'Listo', 'En curso'] },
+        { label: 'Lista', message: 'La solución está lista para empezar a usarse.', tasks: ['Listo', 'Listo', 'Listo'] }
       ];
       let demoIndex = 0;
 
       function showDemoState(index) {
-        demoIndex = index;
+        demoIndex = Math.max(0, Math.min(index, demoStates.length - 1));
         demoSteps.forEach((step, stepIndex) => {
           const current = stepIndex === demoIndex;
           step.classList.toggle('is-current', current);
@@ -868,19 +898,46 @@
           else step.removeAttribute('aria-current');
         });
         demoStatus.textContent = demoStates[demoIndex].label;
-        demoCount.textContent = String(demoIndex + 1).padStart(2, '0') + ' / 05';
+        demoCount.textContent = (demoIndex + 1) + ' de ' + demoStates.length;
         demoMessage.textContent = demoStates[demoIndex].message;
+        demoTasks.forEach((task, taskIndex) => {
+          const status = demoStates[demoIndex].tasks[taskIndex];
+          task.dataset.taskState = status;
+          task.querySelector('[data-task-status]').textContent = status;
+          task.querySelector('.demo-list-icon').textContent = status === 'Listo' ? '✓' : String(taskIndex + 1).padStart(2, '0');
+        });
+        const reportCounts = ['Listo', 'En curso', 'Pendiente'].map((status) => demoStates[demoIndex].tasks.filter((taskStatus) => taskStatus === status).length);
+        reportRows.forEach((row, rowIndex) => {
+          const count = reportCounts[rowIndex];
+          row.querySelector('[data-chart-count]').textContent = String(count);
+          row.querySelector('[data-chart-bar]').style.setProperty('--bar-width', (count / demoTasks.length * 100) + '%');
+        });
         const complete = demoIndex === demoStates.length - 1;
-        demoButtonLabel.textContent = complete ? 'Reiniciar demo' : 'Avanzar solicitud';
+        demoButtonLabel.textContent = complete ? 'Empezar de nuevo' : 'Avanzar etapa';
         demoButtonArrow.textContent = complete ? '↻' : '→';
-        demoAdvance.setAttribute('aria-label', complete ? 'Reiniciar la demostración' : 'Avanzar la solicitud a la siguiente etapa');
+        demoAdvance.setAttribute('aria-label', complete ? 'Empezar la demostración de nuevo' : 'Avanzar a la siguiente etapa');
+        demoBack.disabled = demoIndex === 0;
       }
 
       demoAdvance.addEventListener('click', () => {
         const nextIndex = demoIndex === demoStates.length - 1 ? 0 : demoIndex + 1;
         showDemoState(nextIndex);
       });
+      demoBack.addEventListener('click', () => showDemoState(demoIndex - 1));
+      demoStepButtons.forEach((button, index) => button.addEventListener('click', () => showDemoState(index)));
+
+      const demoViewButtons = Array.from(document.querySelectorAll('[data-demo-view]'));
+      const demoPanels = Array.from(document.querySelectorAll('[data-demo-panel]'));
+      function showDemoView(view) {
+        demoViewButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.demoView === view)));
+        demoPanels.forEach((panel) => { panel.hidden = panel.dataset.demoPanel !== view; });
+      }
+      demoViewButtons.forEach((button) => button.addEventListener('click', () => showDemoView(button.dataset.demoView)));
+      document.querySelectorAll('[data-demo-view-target]').forEach((button) => {
+        button.addEventListener('click', () => showDemoView(button.dataset.demoViewTarget));
+      });
       showDemoState(0);
+      showDemoView('solicitudes');
     }
     window.addEventListener('scroll', queueProgress, { passive: true });
     window.addEventListener('resize', queueProgress);
