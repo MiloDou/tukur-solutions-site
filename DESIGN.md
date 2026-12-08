@@ -72,8 +72,8 @@ La identidad usa mucho espacio, una jerarquía editorial clara y una paleta cort
 - Logo original de búho y engranaje, sin redibujar ni recolorear.
 - Blanco, tinta azul oscuro y un único acento cobalto.
 - Manrope en todos los textos, con pesos asignados por función.
-- Composición editorial de bordes rectos, líneas finas y círculos como motivo secundario.
-- Movimiento lento en el engranaje, trazos que acompañan la lectura y respuestas breves al explorar proyectos.
+- Composición editorial de bordes rectos y líneas finas, con capturas de proyectos de esquinas redondeadas y círculos como motivo secundario.
+- Movimiento en el engranaje y una secuencia de tres etapas alrededor del logo; trazos que acompañan la lectura y entradas escalonadas en los proyectos.
 
 ## Colors
 
@@ -121,13 +121,13 @@ La página combina márgenes amplios con bloques densos de información útil. N
 
 ## Elevation & Depth
 
-La página es principalmente plana. Los divisores y los cambios entre blanco y tinta crean estructura. La navegación móvil y el control de movimiento se separan con bordes y superficies; el logo recibe una sombra externa neutra para destacarlo sin modificar los píxeles del archivo.
+La página es principalmente plana. Los divisores y los cambios entre blanco y tinta crean estructura. La galería de proyectos usa un fondo oscuro para dar presencia a las capturas. La navegación móvil y el control de movimiento se separan con bordes y superficies; el logo recibe una sombra externa neutra para destacarlo sin modificar los píxeles del archivo.
 
 El panel de contacto usa tinta oscura como cierre visual. Sus círculos tenues aportan profundidad sin competir con el mensaje ni con el botón de contacto.
 
 ## Shapes
 
-Los botones, tarjetas y paneles tienen esquinas rectas. Los contornos finos y las separaciones lineales expresan orden. Los círculos pertenecen al universo del búho y el engranaje; son un motivo con significado, no una decoración para repetir en cada elemento.
+Los botones generales y paneles tienen esquinas rectas. Las capturas de proyectos y sus acciones tienen esquinas redondeadas para darles un tratamiento de galería. Los contornos finos y las separaciones lineales expresan orden. Los círculos pertenecen al universo del búho y el engranaje; son un motivo con significado, no una decoración para repetir en cada elemento.
 
 El activo oficial es [`assets/tukur-logo-original.png`](assets/tukur-logo-original.png), PNG RGBA transparente de `422 × 497`, idéntico al archivo original del workspace. Mantener su proporción y área de seguridad visual. Se permite cambiar el color del entorno y añadir luz mediante CSS alrededor del logo; no estirar, recortar, redibujar, sustituir letras, recolorear ni añadir elementos dentro del propio PNG.
 
@@ -158,14 +158,14 @@ Cada caso debe mostrar una imagen reconocible del proyecto publicado, su nombre,
 
 ### Escenario del logo y movimiento
 
-El logo es el punto focal; el engranaje gira lentamente (`52s` por vuelta) y su entorno responde hasta cinco grados al cursor o al desplazamiento. Las capturas responden al cursor o al foco con un acercamiento leve y una invitación a explorar el sitio. Los trazos de filosofía y proceso avanzan con la lectura. Mantener el control visible para reducir animaciones y respetar `prefers-reduced-motion`. El movimiento nunca condiciona la lectura ni el acceso a contenido.
+El logo es el punto focal; el engranaje gira lentamente y su entorno responde hasta cinco grados al cursor o al desplazamiento. Tres controles muestran el paso de escuchar a diseñar y construir, con avance automático que se detiene cuando se reduce el movimiento. Las capturas aparecen de forma escalonada y responden al cursor o al foco con un acercamiento leve y una invitación a explorar el sitio. Los trazos de filosofía y proceso avanzan con la lectura. Mantener el control visible para reducir animaciones y respetar `prefers-reduced-motion`. El movimiento nunca condiciona la lectura ni el acceso a contenido.
 
 ## Do's and Don'ts
 
 ### Do
 
 - **Do** usar el PNG original transparente y darle presencia con espacio, escala y luz externa.
-- **Do** mantener la secuencia blanco → información clara → trabajo real → panel de contacto oscuro.
+- **Do** mantener la secuencia blanco → información clara → galería oscura de trabajo real → panel de contacto oscuro.
 - **Do** aplicar Manrope con los pesos de marca: `600/700` títulos, `400` párrafos y `500` botones y etiquetas.
 - **Do** reservar el cobalto para llamadas a la acción, enlaces, foco y conexiones visuales.
 - **Do** mostrar el aporte de Tukur junto al trabajo de cada cliente, con crédito preciso.

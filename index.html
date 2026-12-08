@@ -93,18 +93,31 @@
     .arrow { display: inline-block; transition: transform .2s var(--ease); }
     a:is(:hover, :focus-visible) .arrow { transform: translate(2px, -2px); }
 
-    .brand-stage { position: relative; min-height: 430px; display: grid; place-items: center; isolation: isolate; animation: stage-appear 1.35s .18s both; }
-    .brand-stage::before, .brand-stage::after { position: absolute; width: min(45vw, 560px); aspect-ratio: 1; border-radius: 50%; content: ""; pointer-events: none; }
+    .brand-stage { position: relative; overflow: clip; min-height: 480px; display: grid; grid-template-rows: 1fr auto; isolation: isolate; animation: stage-appear 1.35s .18s both; }
+    .brand-stage::before, .brand-stage::after { position: absolute; top: 42%; left: 50%; width: min(45vw, 560px, 100%); aspect-ratio: 1; border-radius: 50%; content: ""; pointer-events: none; }
     .brand-stage::before { border: 1px dashed color-mix(in srgb, var(--accent) 42%, transparent); animation: orbit-turn 35s linear infinite; }
     .brand-stage::after { width: min(34vw, 420px); border: 2px solid transparent; border-top-color: color-mix(in srgb, var(--accent) 68%, transparent); border-bottom-color: color-mix(in srgb, var(--accent) 36%, transparent); animation: orbit-turn 17s linear infinite reverse; }
-    .gear-art { position: absolute; z-index: 1; width: min(39vw, 470px); height: auto; overflow: visible; }
+    .gear-art { position: absolute; z-index: 1; top: 42%; left: 50%; width: min(39vw, 470px); height: auto; overflow: hidden; transform: translate(-50%, -50%); }
     .gear-response { transform-box: fill-box; transform-origin: center; transform: rotate(var(--gear-tilt, 0deg)); transition: transform .7s var(--ease); }
     .rotating-gear { transform-box: fill-box; transform-origin: center; animation: gear-turn 28s linear infinite; }
-    .gear-tooth, .gear-ring { fill: var(--paper); stroke: color-mix(in srgb, var(--accent) 42%, var(--line)); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+    .gear-tooth, .gear-ring { fill: var(--paper); stroke: color-mix(in srgb, var(--accent) 42%, var(--line)); stroke-width: 1.2; vector-effect: non-scaling-stroke; transition: stroke .6s ease; }
     .gear-inner { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
     .gear-spoke { fill: none; stroke: color-mix(in srgb, var(--accent) 25%, var(--line)); stroke-width: 1; vector-effect: non-scaling-stroke; }
-    .logo-wrap { position: relative; z-index: 2; display: grid; width: 194px; height: 224px; place-items: center; transform: translateY(var(--logo-shift, 0px)); }
-    .logo-wrap img { display: block; width: 154px; height: 182px; object-fit: contain; filter: drop-shadow(0 10px 14px rgb(24 34 48 / .16)); }
+    .logo-wrap { position: absolute; z-index: 2; top: 42%; left: 50%; display: grid; width: 194px; height: 224px; place-items: center; transform: translate(-50%, -50%) translateY(var(--logo-shift, 0px)); animation: logo-unveil 1.2s .35s both; }
+    .logo-wrap img { display: block; width: 154px; height: 182px; object-fit: contain; filter: drop-shadow(0 10px 14px rgb(24 34 48 / .16)); animation: logo-breathe 3.8s var(--ease) infinite; }
+    .brand-stage[data-phase="2"] .gear-ring { stroke: var(--accent); }
+    .brand-stage[data-phase="3"] .gear-tooth { stroke: var(--accent); }
+    .brand-stage[data-phase="3"] .rotating-gear { animation-duration: 12s; }
+    .stage-note { position: absolute; z-index: 3; top: 13px; left: 12px; display: grid; gap: 7px; max-width: 210px; padding: 12px; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); }
+    .stage-note span { color: var(--accent-deep); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+    .stage-note strong { font-size: 14px; font-weight: 600; line-height: 1.45; }
+    .stage-note.is-changing strong { animation: note-in .55s var(--ease) both; }
+    .brand-flow { position: relative; z-index: 3; grid-row: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; width: 100%; padding-top: 16px; background: var(--paper); }
+    .brand-flow button { position: relative; min-height: 57px; padding: 14px 4px 6px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--muted); text-align: left; font-size: 12px; font-weight: 600; cursor: pointer; transition: color .3s ease; }
+    .brand-flow button::before { position: absolute; top: -2px; left: 0; width: 0; height: 3px; background: var(--accent); content: ""; }
+    .brand-flow button.is-active { color: var(--ink); }
+    .brand-flow button.is-active::before { animation: phase-progress 3.8s linear both; }
+    .brand-flow button span { display: block; margin-bottom: 4px; color: var(--accent-deep); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
     .story-band { overflow: hidden; border-block: 1px solid var(--line); background: var(--paper-strong); }
     .story-band-track { display: block; width: max-content; padding-block: 12px 18px; color: color-mix(in srgb, var(--accent) 34%, var(--paper-strong)); font-size: clamp(58px, 8vw, 124px); font-weight: 700; letter-spacing: -.07em; line-height: 1; white-space: nowrap; transform: translateX(var(--band-shift, 0px)); }
     .section { padding-block: clamp(70px, 9vw, 118px); border-top: 1px solid var(--line); }
@@ -112,7 +125,7 @@
     .scroll-reveal.is-visible { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
     .services-grid .service-card:nth-child(2), .steps li:nth-child(2) { --reveal-delay: 130ms; }
     .services-grid .service-card:nth-child(3), .steps li:nth-child(3) { --reveal-delay: 260ms; }
-    .project:nth-child(2) { --reveal-delay: 160ms; }
+    .project:nth-child(2) { --reveal-delay: 270ms; }
     .section-heading { display: grid; grid-template-columns: 1fr minmax(230px, 350px); align-items: end; gap: 30px; margin-bottom: 38px; }
     .section-heading h2 { max-width: 730px; margin: 0; font-size: clamp(36px, 5vw, 62px); line-height: 1.04; letter-spacing: -.04em; font-weight: 700; }
     .section-heading p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
@@ -127,14 +140,11 @@
     .intelligence p { max-width: 500px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
 
     .manifesto { margin-top: clamp(70px, 9vw, 120px); padding: clamp(44px, 7vw, 86px); background: var(--ink); color: var(--paper-strong); }
-    .manifesto-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: clamp(32px, 5vw, 60px); color: #aebcce; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    .manifesto-kicker::before { width: 7px; height: 7px; background: #739bff; content: ""; }
     .manifesto p { max-width: 1020px; margin: 0; font-size: clamp(30px, 4.3vw, 58px); line-height: 1.23; letter-spacing: -.035em; font-weight: 600; }
     .manifesto-word { color: #aebcce; transition: color .42s ease; }
     .manifesto-word.is-lit { color: var(--paper-strong); }
     .manifesto em { font-style: normal; }
     .manifesto em .manifesto-word.is-lit { color: #8fb0ff; }
-    .manifesto small { display: block; max-width: 620px; margin-top: 36px; color: #c5d0df; font-size: 14px; line-height: 1.8; }
 
     .services { background: var(--paper-strong); }
     .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
@@ -159,14 +169,17 @@
     .steps h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
     .steps p { max-width: 520px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
 
-    .work-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 35px; }
+    .work-section { border-color: #1d2734; background: #0b1017; color: var(--paper-strong); }
+    .work-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 45px; }
     .work-head h2 { max-width: 620px; margin: 0; font-size: clamp(38px, 5vw, 62px); line-height: 1.03; letter-spacing: -.04em; }
-    .work-head p { max-width: 360px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
-    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 4vw, 46px); }
+    .work-head p { max-width: 360px; margin: 0; color: #a9b4c3; font-size: 14px; line-height: 1.75; }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 3vw, 38px); }
     .project { min-width: 0; }
+    .project.scroll-reveal { clip-path: none; transform: translateY(50px); }
+    .project.scroll-reveal.is-visible { transform: translateY(0); }
     .project-visual { position: relative; }
-    .project-art { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: var(--sand); transition: border-color .25s ease; }
-    .project.scroll-reveal .project-art::after { position: absolute; z-index: 1; inset: 0; background: var(--accent); content: ""; transform: translateX(0); transition: transform 1.15s var(--ease); transition-delay: calc(var(--reveal-delay, 0ms) + 120ms); pointer-events: none; }
+    .project-art { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid #263546; border-radius: 22px; background: #182230; transition: border-color .25s ease; }
+    .project.scroll-reveal .project-art::after { position: absolute; z-index: 1; inset: 0; background: #0b1017; content: ""; transform: translateX(0); transition: transform .9s var(--ease); transition-delay: calc(var(--reveal-delay, 0ms) + 80ms); pointer-events: none; }
     .project.scroll-reveal.is-visible .project-art::after { transform: translateX(101%); }
     .project-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .55s var(--ease); }
     .project.scroll-reveal .project-art img { transform: scale(1.12); transition: transform 1.5s var(--ease); transition-delay: var(--reveal-delay, 0ms); }
@@ -174,20 +187,22 @@
     .project.scroll-reveal.is-visible .project-art:is(:hover, :focus-visible) img { transform: scale(1.035); }
     .project-art:is(:hover, :focus-visible) { border-color: var(--accent); }
     .project-art:is(:hover, :focus-visible) img { transform: scale(1.035); }
-    .project-art-cta { position: absolute; z-index: 2; right: 16px; bottom: 16px; display: inline-flex; min-height: 44px; align-items: center; gap: 12px; padding: 10px 14px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; transition: background .25s ease, transform .28s var(--ease); }
+    .project-art-cta { position: absolute; z-index: 2; right: 16px; bottom: 16px; display: inline-flex; min-height: 44px; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 100px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; transition: background .25s ease, transform .28s var(--ease); }
     .project-art:is(:hover, :focus-visible) .project-art-cta { background: var(--accent-deep); transform: translateY(-3px); }
     .project-annotation { position: absolute; z-index: 2; max-width: 47%; padding: 9px 11px; border-left: 2px solid var(--accent); background: var(--paper); box-shadow: 0 5px 22px rgb(24 34 48 / .13); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.4; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .45s var(--ease); pointer-events: none; }
     .project-annotation.note-start { top: 55%; left: 5%; }
     .project-annotation.note-end { top: 55%; right: 5%; transition-delay: .09s; }
     .project[data-case-open="true"] .project-annotation { opacity: 1; transform: translateY(0); }
-    .project-caption { padding-block: 19px 14px; border-bottom: 1px solid var(--line); }
-    .project-caption h3 { margin: 0 0 5px; font-size: 20px; font-weight: 700; }
-    .project-caption p { max-width: 490px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .project-facts { display: grid; gap: 9px; margin: 0; padding-block: 16px; border-bottom: 1px solid var(--line); }
+    .project-caption { padding-block: 20px 24px; border-bottom: 1px solid #2a3543; }
+    .project-label { display: flex; align-items: start; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+    .project-caption h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.45; text-transform: uppercase; }
+    .project-kind { flex: none; padding: 8px 11px; border: 1px solid #397ec0; border-radius: 100px; color: #89d8f4; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .project-caption p { max-width: 540px; margin: 0; color: #a9b4c3; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.55; }
+    .project-facts { display: grid; gap: 9px; margin: 0; padding-block: 17px; border-bottom: 1px solid #2a3543; }
     .project-facts div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; }
-    .project-facts dt { color: var(--accent-deep); font-size: 12px; font-weight: 500; }
-    .project-facts dd { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .case-toggle { position: absolute; z-index: 2; bottom: 16px; left: 16px; display: none; min-height: 44px; align-items: center; gap: 15px; padding: 10px 14px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; transition: color .2s ease, border-color .2s ease, transform .28s var(--ease); }
+    .project-facts dt { color: #89d8f4; font-size: 12px; font-weight: 500; }
+    .project-facts dd { margin: 0; color: #a9b4c3; font-size: 13px; line-height: 1.6; }
+    .case-toggle { position: absolute; z-index: 2; bottom: 16px; left: 16px; display: none; min-height: 44px; align-items: center; gap: 15px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 100px; background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; transition: color .2s ease, border-color .2s ease, transform .28s var(--ease); }
     .js .case-toggle { display: inline-flex; }
     .case-toggle:hover { color: var(--accent-deep); border-color: var(--accent); transform: translateY(-3px); }
     .case-toggle span:first-child { font-size: 13px; font-weight: 500; }
@@ -199,11 +214,11 @@
     .js .case-detail[data-open="true"] { grid-template-rows: 1fr; }
     .case-detail > div { overflow: hidden; }
     .case-story { display: grid; gap: 0; margin: 0; padding: 8px 0 4px; list-style: none; }
-    .case-story li { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.7; }
+    .case-story li { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2a3543; font-size: 13px; line-height: 1.7; }
     .case-story li:last-child { border-bottom: 0; }
-    .case-story strong { color: var(--accent-deep); font-weight: 600; }
-    .case-story span { color: var(--muted); }
-    .project-link { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; margin-top: 10px; color: var(--accent-deep); font-size: 13px; font-weight: 500; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: .25em; }
+    .case-story strong { color: #89d8f4; font-weight: 600; }
+    .case-story span { color: #a9b4c3; }
+    .project-link { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; margin-top: 10px; color: #89d8f4; font-size: 13px; font-weight: 500; text-decoration-color: #397ec0; text-underline-offset: .25em; }
     .project-link .arrow { font-size: 15px; }
 
     .contact-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 35px; padding: clamp(38px, 6vw, 76px); background: var(--ink); color: var(--paper-strong); }
@@ -227,12 +242,18 @@
     html.motion-off .manifesto em .manifesto-word { color: #8fb0ff; }
     html.motion-off .project.scroll-reveal .project-art::after { display: none; }
     html.motion-off .project.scroll-reveal .project-art img { transform: none; }
+    html.motion-off .project.scroll-reveal { transform: none; }
+    html.motion-off .brand-flow button.is-active::before { width: 100%; animation: none; }
     html.motion-off .steps::after { transform: scaleY(1); }
     @keyframes title-rise { from { opacity: 0; transform: translateY(105%); } to { opacity: 1; transform: translateY(0); } }
     @keyframes hero-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes stage-appear { from { opacity: 0; transform: scale(.78) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-    @keyframes orbit-turn { to { transform: rotate(360deg); } }
+    @keyframes orbit-turn { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
     @keyframes gear-turn { to { transform: rotate(360deg); } }
+    @keyframes logo-unveil { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+    @keyframes logo-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+    @keyframes note-in { from { opacity: .3; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes phase-progress { from { width: 0; } to { width: 100%; } }
     @media (max-width: 980px) {
       .project-annotation { display: none; }
     }
@@ -244,7 +265,7 @@
       .nav a { font-size: 12px; }
       .nav .nav-cta { padding: 10px 12px; }
       .hero { gap: 20px; min-height: auto; padding-block: 68px 77px; }
-      .brand-stage { min-height: 350px; }
+      .brand-stage { min-height: 430px; }
       .logo-wrap { width: 166px; height: 190px; }
       .logo-wrap img { width: 132px; height: 158px; }
       .section-heading { grid-template-columns: 1fr; gap: 16px; }
@@ -267,12 +288,15 @@
       .hero { grid-template-columns: 1fr; gap: 12px; padding-block: 54px 60px; }
       .hero h1 { max-width: 570px; font-size: clamp(46px, 13vw, 68px); }
       .hero-lede { font-size: 15px; }
-      .brand-stage { min-height: 330px; }
+      .brand-stage { min-height: 390px; }
       .gear-art { width: min(310px, calc(100vw - 24px)); }
       .brand-stage::before { width: min(340px, calc(100vw - 24px)); }
       .brand-stage::after { width: min(265px, calc(100vw - 60px)); }
       .logo-wrap { width: 148px; height: 171px; }
       .logo-wrap img { width: 120px; height: 142px; }
+      .stage-note { top: 0; left: 0; max-width: 150px; }
+      .stage-note strong { font-size: 12px; }
+      .brand-flow button { font-size: 11px; }
       .section { padding-block: 68px; }
       .section-heading { margin-bottom: 25px; }
       .section-heading h2 { font-size: clamp(34px, 10vw, 48px); }
@@ -287,6 +311,7 @@
       .work-head { align-items: start; flex-direction: column; gap: 14px; }
       .work-head h2 { font-size: 42px; }
       .work-grid { grid-template-columns: 1fr; gap: 35px; }
+      .project:nth-child(2) { --reveal-delay: 0ms; }
       .case-toggle { top: 12px; bottom: auto; left: 12px; }
       .service-card { min-height: 0; padding: 24px 0; }
       .service-card + .service-card { padding: 24px 0; border-top: 1px solid var(--line); border-left: 0; }
@@ -309,6 +334,8 @@
       html:not(.motion-explicit) .manifesto em .manifesto-word { color: #8fb0ff; }
       html:not(.motion-explicit) .project.scroll-reveal .project-art::after { display: none; }
       html:not(.motion-explicit) .project.scroll-reveal .project-art img { transform: none; }
+      html:not(.motion-explicit) .project.scroll-reveal { transform: none; }
+      html:not(.motion-explicit) .brand-flow button.is-active::before { width: 100%; animation: none; }
     }
   </style>
 </head>
@@ -345,7 +372,7 @@
           <a class="button button-secondary" href="#trabajo">Ver proyectos</a>
         </div>
       </div>
-      <div class="brand-stage" aria-hidden="true">
+      <div class="brand-stage" data-phase="1" role="group" aria-label="Así trabajamos en Tukur">
         <svg class="gear-art" viewBox="0 0 300 300" aria-hidden="true">
           <g class="gear-response">
             <g class="rotating-gear">
@@ -371,6 +398,12 @@
           </g>
         </svg>
         <div class="logo-wrap"><img src="assets/tukur-logo-original.png" alt="" width="422" height="497" fetchpriority="high"></div>
+        <div class="stage-note" aria-hidden="true"><span>DE LA IDEA A LO DIGITAL</span><strong>Primero entendemos el reto y a quién sirve.</strong></div>
+        <div class="brand-flow" aria-label="Etapas del proceso">
+          <button class="is-active" type="button" data-step="1" aria-current="step"><span>01 / 03</span>Escuchamos</button>
+          <button type="button" data-step="2"><span>02 / 03</span>Diseñamos</button>
+          <button type="button" data-step="3"><span>03 / 03</span>Construimos</button>
+        </div>
       </div>
     </section>
 
@@ -393,9 +426,7 @@
           </article>
         </div>
         <div class="manifesto">
-          <span class="manifesto-kicker">Nuestra mirada</span>
           <p><span class="manifesto-word">La</span> <span class="manifesto-word">IA</span> <span class="manifesto-word">acelera</span> <span class="manifesto-word">el</span> <span class="manifesto-word">trabajo.</span><br><em><span class="manifesto-word">La</span> <span class="manifesto-word">dirección</span> <span class="manifesto-word">sigue</span> <span class="manifesto-word">siendo</span> <span class="manifesto-word">humana.</span></em></p>
-          <small>En Tukur, primero entendemos a quién sirve la solución y qué necesita cambiar. Después elegimos cómo construirla.</small>
         </div>
       </div>
     </section>
@@ -444,7 +475,7 @@
       </div>
     </section>
 
-    <section class="section" id="trabajo" aria-labelledby="work-title">
+    <section class="section work-section" id="trabajo" aria-labelledby="work-title">
       <div class="shell">
         <div class="work-head">
           <h2 id="work-title">Ideas que ya tomaron forma.</h2>
@@ -461,7 +492,7 @@
               </a>
               <button class="case-toggle" type="button" aria-expanded="false" aria-controls="case-fipq"><span>Ver el proceso</span><span class="plus" aria-hidden="true">+</span></button>
             </div>
-            <div class="project-caption"><h3>Festival Internacional de Poesía de Quetzaltenango</h3><p>Un espacio digital para reunir el festival y Metáfora Editores.</p></div>
+            <div class="project-caption"><div class="project-label"><h3>Festival Internacional de Poesía de Quetzaltenango</h3><span class="project-kind">Sitio web</span></div><p>Un espacio digital para reunir el festival y Metáfora Editores.</p></div>
             <div class="case-detail" id="case-fipq" data-open="false"><div><ul class="case-story"><li><strong>Necesidad</strong><span>Reunir la información del festival fuera de publicaciones dispersas.</span></li><li><strong>Decisión</strong><span>Dar al festival y a Metáfora Editores espacios reconocibles dentro del mismo sitio, sin perder el tono poético.</span></li></ul></div></div>
             <dl class="project-facts"><div><dt>Mi aporte</dt><dd>Desde el equipo del festival, propuse su espacio digital y trabajé la identidad visual, la organización del contenido y su tono.</dd></div><div><dt>Entrega</dt><dd>Sitio publicado que reúne información del festival y presenta Metáfora Editores.</dd></div></dl>
             <a class="project-link" href="https://web-fipq.animesino.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio de FIPQ en una nueva pestaña">Visitar el sitio <span class="arrow" aria-hidden="true">↗</span></a>
@@ -476,7 +507,7 @@
               </a>
               <button class="case-toggle" type="button" aria-expanded="false" aria-controls="case-luis"><span>Ver el proceso</span><span class="plus" aria-hidden="true">+</span></button>
             </div>
-            <div class="project-caption"><h3>Witchu · Luis Gómez</h3><p>Un portafolio para mostrar su trabajo de diseño gráfico e ilustración.</p></div>
+            <div class="project-caption"><div class="project-label"><h3>Witchu · Luis Gómez</h3><span class="project-kind">Portafolio</span></div><p>Un portafolio para mostrar su trabajo de diseño gráfico e ilustración.</p></div>
             <div class="case-detail" id="case-luis" data-open="false"><div><ul class="case-story"><li><strong>Necesidad</strong><span>Mostrar el trabajo de diseño gráfico e ilustración de Luis sin perder su voz artística.</span></li><li><strong>Decisión</strong><span>Organizar los proyectos por categoría y conectar el recorrido con servicios y contacto.</span></li></ul></div></div>
             <dl class="project-facts"><div><dt>Mi aporte</dt><dd>Diseñé la estructura y el recorrido del portafolio junto con Luis, respetando su obra visual.</dd></div><div><dt>Entrega</dt><dd>Sitio publicado que organiza proyectos por categoría, presenta servicios y facilita el contacto.</dd></div></dl>
             <a class="project-link" href="https://witchustudio.com/#inicio" target="_blank" rel="noopener noreferrer" aria-label="Visitar el portafolio de Luis Gómez en una nueva pestaña">Visitar el portafolio <span class="arrow" aria-hidden="true">↗</span></a>
@@ -515,6 +546,13 @@
     const motionButton = document.querySelector('.motion-control');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const brandStage = document.querySelector('.brand-stage');
+    const stageNote = document.querySelector('.stage-note');
+    const flowButtons = [...document.querySelectorAll('.brand-flow button')];
+    const phaseDescriptions = [
+      'Primero entendemos el reto y a quién sirve.',
+      'Damos forma al recorrido y a la identidad.',
+      'Construimos, revisamos y ajustamos contigo.'
+    ];
     const intelligenceGrid = document.querySelector('.intelligence-grid');
     const processSteps = document.querySelector('.steps');
     const readingProgress = document.querySelector('.reading-progress');
@@ -525,6 +563,37 @@
     const sectionLinks = [...nav.querySelectorAll('a[href^="#"]')];
     let pointerTilt = null;
     let motionFrame = 0;
+    let phaseIndex = 0;
+    let phaseTimer = 0;
+
+    function showPhase(index) {
+      phaseIndex = index;
+      brandStage.dataset.phase = String(index + 1);
+      stageNote.classList.remove('is-changing');
+      stageNote.querySelector('strong').textContent = phaseDescriptions[index];
+      void stageNote.offsetWidth;
+      stageNote.classList.add('is-changing');
+      flowButtons.forEach((button, buttonIndex) => {
+        const active = buttonIndex === index;
+        button.classList.toggle('is-active', active);
+        if (active) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
+    }
+
+    function startPhaseCycle() {
+      clearInterval(phaseTimer);
+      phaseTimer = 0;
+      if (html.classList.contains('motion-off') || document.hidden) return;
+      phaseTimer = window.setInterval(() => showPhase((phaseIndex + 1) % phaseDescriptions.length), 3800);
+    }
+
+    flowButtons.forEach((button, index) => button.addEventListener('click', () => {
+      showPhase(index);
+      startPhaseCycle();
+    }));
+    document.addEventListener('visibilitychange', startPhaseCycle);
+    startPhaseCycle();
 
     function updateMotion() {
       motionFrame = 0;
@@ -562,6 +631,7 @@
     function setMotionOff(isOff) {
       html.classList.toggle('motion-off', isOff);
       motionButton.querySelector('span').textContent = isOff ? 'Activar movimiento' : 'Reducir movimiento';
+      startPhaseCycle();
       queueMotionUpdate();
     }
 
