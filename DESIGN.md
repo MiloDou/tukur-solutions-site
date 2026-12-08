@@ -153,7 +153,7 @@ El recorrido presenta tres servicios, cuatro etapas de trabajo, una demostració
 
 ### Casos de trabajo
 
-Las pantallas de proyectos presentan el Festival Internacional de Poesía de Quetzaltenango y Witchu con una explicación breve del trabajo realizado y un enlace al sitio publicado. El caso del festival debe reflejar la portada vigente, sus accesos al festival y Metáfora Editores, y sus rutas al manifiesto, programa y catálogo. No atribuir resultados, funciones ni tareas que el proyecto no documente. El análisis de datos se presenta como un servicio; los valores de la demostración son ficticios.
+Las pantallas de proyectos presentan el Festival Internacional de Poesía de Quetzaltenango y Witchu con una explicación breve del trabajo realizado y un enlace al sitio publicado. La vista previa del festival usa la captura de la portada publicada proporcionada por el usuario, con sus accesos al festival y Metáfora Editores; se muestra completa y sin capas que recreen su texto o símbolo. El caso describe sus rutas al manifiesto, programa y catálogo. No atribuir resultados, funciones ni tareas que el proyecto no documente. El análisis de datos se presenta como un servicio; los valores de la demostración son ficticios.
 
 ### Escenario del logo y movimiento
 
