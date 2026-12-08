@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Tukur Solutions diseña experiencias UX/UI y construye sitios web con identidad propia, criterio humano y sensibilidad artística.">
-  <title>Tukur Solutions — Tecnología con sensibilidad artística</title>
+  <meta name="description" content="Estudio digital en Guatemala. Tukur Solutions diseña experiencias UX/UI y construye sitios web, sistemas y automatizaciones a la medida.">
+  <title>Tukur Solutions — Diseño UX/UI y soluciones digitales</title>
   <link rel="canonical" href="https://tukursolutions.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_GT">
   <meta property="og:site_name" content="Tukur Solutions">
-  <meta property="og:title" content="Tukur Solutions — Tecnología con sensibilidad artística">
-  <meta property="og:description" content="Diseño UX/UI y desarrollo web con identidad propia y criterio humano.">
+  <meta property="og:title" content="Tukur Solutions — Diseño UX/UI y soluciones digitales">
+  <meta property="og:description" content="Estudio digital en Guatemala. Diseño UX/UI, sitios web, sistemas y automatizaciones a la medida.">
   <meta property="og:url" content="https://tukursolutions.com/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Tukur Solutions — Tecnología con sensibilidad artística">
-  <meta name="twitter:description" content="Diseño UX/UI y desarrollo web con identidad propia y criterio humano.">
+  <meta name="twitter:title" content="Tukur Solutions — Diseño UX/UI y soluciones digitales">
+  <meta name="twitter:description" content="Estudio digital en Guatemala. Diseño UX/UI, sitios web, sistemas y automatizaciones a la medida.">
   <link rel="icon" type="image/png" href="assets/tukur-logo-original.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,8 +162,17 @@
     .hero-stage::after {
       width: 70%; border: 1px solid color-mix(in srgb, var(--accent) 37%, transparent);
       box-shadow: 0 0 0 24px rgb(40 88 204 / .035), 0 0 0 62px rgb(40 88 204 / .025);
+      z-index: 4;
     }
-    .hero-gear { position: absolute; width: 78%; height: auto; overflow: visible; }
+    .hero-shader {
+      position: absolute; z-index: 0; inset: 8%; overflow: hidden; border-radius: 50%;
+      opacity: 1; background-color: var(--night);
+      background-image: url("assets/truchet-ice.svg"); background-position: 0 0; background-size: 118px 118px;
+      mask-image: radial-gradient(circle, transparent 0 36%, #000 43% 77%, transparent 84%);
+      transition: transform .8s var(--ease);
+    }
+    .hero-stage:hover .hero-shader { transform: scale(1.035); }
+    .hero-gear { position: absolute; z-index: 1; width: 78%; height: auto; overflow: visible; }
     .hero-gear-rotor { transform-origin: 300px 300px; }
     .hero-gear circle, .hero-gear line, .hero-gear rect {
       fill: none; stroke: color-mix(in srgb, var(--accent) 43%, var(--line));
@@ -174,48 +183,115 @@
       position: relative; z-index: 2; display: grid; width: 43%; aspect-ratio: 422 / 497;
       place-items: center;
     }
-    .hero-logo img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 15px rgb(24 34 48 / .16)); }
+    .hero-logo img {
+      display: block; width: 100%; height: 100%; object-fit: contain;
+      filter: drop-shadow(0 12px 15px rgb(24 34 48 / .16)); transition: transform .65s var(--ease);
+    }
+    .hero-stage:hover .hero-logo img { transform: scale(1.035); }
     .hero-stage-note {
-      position: absolute; right: 3%; bottom: 8%; left: 3%; display: flex;
+      position: absolute; z-index: 5; right: 3%; bottom: 8%; left: 3%; display: flex;
       align-items: center; justify-content: space-between; color: var(--muted); font-size: 13px;
     }
     .hero-stage-note span:last-child { color: var(--accent-deep); font-weight: 600; }
 
-    .screen-understand { overflow: hidden; background: var(--paper-soft); }
-    .screen-understand .screen-layout { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
-    .screen-understand h2 { max-width: 520px; }
-    .focus-map {
-      position: relative; width: min(100%, 680px); aspect-ratio: 1.3; justify-self: center;
-      display: grid; place-items: center; isolation: isolate;
+    .screen-services { overflow: hidden; background: var(--paper-soft); }
+    .services-wrap { display: flex; flex-direction: column; justify-content: center; }
+    .services-intro {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .55fr);
+      align-items: end; gap: clamp(24px, 5vw, 72px); margin-bottom: clamp(24px, 4vh, 40px);
     }
-    .focus-map::before, .focus-map::after {
-      position: absolute; top: 50%; left: 50%; aspect-ratio: 1; border-radius: 50%;
-      content: ""; transform: translate(-50%, -50%);
+    .services-intro h2 { max-width: 720px; margin-bottom: 0; font-size: clamp(42px, 5vw, 68px); }
+    .services-intro p { max-width: 430px; margin: 0 0 4px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .service-card {
+      position: relative; display: flex; min-height: 256px; flex-direction: column; align-items: flex-start;
+      padding: clamp(22px, 2.6vw, 34px); overflow: hidden; border: 1px solid var(--line); background: var(--paper);
+      transition: border-color .3s ease, transform .45s var(--ease), box-shadow .45s var(--ease);
     }
-    .focus-map::before { width: 56%; border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); }
-    .focus-map::after {
-      width: 38%; border: 1px dashed color-mix(in srgb, var(--accent) 46%, transparent);
+    .service-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 18px 38px rgb(24 34 48 / .08); }
+    .service-card-top { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .service-number { color: var(--accent-deep); font-size: 13px; font-weight: 700; }
+    .service-icon { display: grid; width: 48px; height: 48px; place-items: center; background: var(--paper-soft); color: var(--accent-deep); }
+    .service-icon svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+    .service-card h3 { margin: 0 0 9px; color: var(--ink); font-size: clamp(19px, 2vw, 24px); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+    .service-card p { max-width: 36ch; margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .service-detail { margin-top: auto; color: var(--accent-deep); font-size: 13px; font-weight: 600; }
+    .services-note { margin: 21px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    .screen-process { background: var(--paper); }
+    .screen-process .screen-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+    .screen-process h2 { max-width: 530px; }
+    .process-note { max-width: 490px; padding: 15px 18px; border-left: 2px solid var(--accent); background: var(--paper-soft); color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .process-flow { position: relative; display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+    .process-flow::before, .process-flow::after { position: absolute; top: 30px; bottom: 30px; left: 22px; width: 1px; content: ""; }
+    .process-flow::before { background: var(--line); }
+    .process-flow::after { background: var(--accent); transform: scaleY(0); transform-origin: top; }
+    .process-step { position: relative; display: grid; grid-template-columns: 46px 1fr; align-items: start; gap: 17px; padding: 13px 0; }
+    .process-marker {
+      position: relative; z-index: 1; display: grid; width: 46px; height: 46px; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--accent-deep);
+      transition: border-color .3s ease, background .3s ease, color .3s ease, transform .4s var(--ease);
     }
-    .focus-map-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .focus-map-lines path { fill: none; stroke: color-mix(in srgb, var(--accent) 54%, var(--line)); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-    .focus-map-center {
-      position: relative; z-index: 1; display: grid; width: 35%; aspect-ratio: 1; place-items: center;
-      border: 1px solid var(--accent); border-radius: 50%; background: var(--paper-soft);
-      color: var(--ink); text-align: center; font-size: clamp(15px, 1.4vw, 19px);
-      font-weight: 700; line-height: 1.35;
+    .process-marker svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+    .process-step-copy > span { color: var(--accent-deep); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+    .process-step h3 { margin: 2px 0 3px; color: var(--ink); font-size: 19px; font-weight: 700; line-height: 1.25; }
+    .process-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .process-step:hover .process-marker { transform: scale(1.08); border-color: var(--accent); background: var(--accent); color: #fff; }
+
+    .screen-demo { background: var(--paper-soft); }
+    .screen-demo h2 { max-width: 510px; }
+    .demo-disclaimer { padding-left: 13px; border-left: 2px solid var(--line); color: var(--muted); font-size: 13px !important; }
+    .system-demo {
+      min-width: 0; overflow: hidden; border: 1px solid var(--line); background: var(--paper);
+      box-shadow: 0 26px 58px rgb(24 34 48 / .1);
     }
-    .focus-point {
-      position: absolute; z-index: 2; display: inline-flex; min-height: 44px; align-items: center;
-      padding: 8px 14px; border: 1px solid var(--line); background: var(--paper);
-      color: var(--ink); font-size: 14px; font-weight: 600;
+    .system-demo-topbar {
+      display: flex; min-height: 58px; align-items: center; justify-content: space-between;
+      padding: 0 20px; border-bottom: 1px solid var(--line); background: #fff;
     }
-    .focus-point::before { width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: var(--accent); content: ""; }
-    .focus-point-one { top: 8%; left: 8%; }
-    .focus-point-two { top: 13%; right: 6%; }
-    .focus-point-three { right: 15%; bottom: 7%; }
+    .system-demo-brand { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+    .system-demo-brand > span { display: grid; width: 28px; height: 28px; place-items: center; background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; }
+    .system-demo-brand strong { font-size: 14px; font-weight: 700; }
+    .system-demo-brand small { margin-left: 5px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+    .demo-avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: var(--paper-soft); color: var(--accent-deep); font-size: 11px; font-weight: 700; }
+    .system-demo-body { display: grid; min-height: 410px; grid-template-columns: 150px minmax(0, 1fr); }
+    .system-demo-sidebar { padding: 25px 12px; border-right: 1px solid var(--line); background: #fff; }
+    .demo-sidebar-title { display: block; margin: 0 0 16px 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+    .demo-menu-item { display: flex; min-height: 38px; align-items: center; gap: 9px; margin-bottom: 5px; padding: 0 9px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .demo-menu-active { background: #eef3ff; color: var(--accent-deep); }
+    .demo-menu-dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: currentColor; }
+    .demo-count { display: grid; width: 20px; height: 20px; place-items: center; margin-left: auto; background: #fff; font-size: 11px; }
+    .system-demo-main { min-width: 0; padding: clamp(18px, 2.2vw, 28px); }
+    .demo-breadcrumb { margin-bottom: 20px; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .demo-breadcrumb span { margin: 0 7px; color: var(--line); }
+    .demo-heading-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .demo-heading-row h3 { margin: 0 0 5px; color: var(--ink); font-size: clamp(18px, 2vw, 23px); font-weight: 700; letter-spacing: -.03em; }
+    .demo-heading-row p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .demo-status { flex: 0 0 auto; padding: 6px 8px; background: #edf2ff; color: var(--accent-deep); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .demo-progress-heading { display: flex; justify-content: space-between; gap: 12px; margin: 27px 0 14px; color: var(--ink); font-size: 12px; }
+    .demo-progress-heading strong { font-weight: 700; }
+    .demo-progress-heading span { color: var(--muted); font-weight: 600; }
+    .demo-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0 0 21px; padding: 0; list-style: none; }
+    .demo-step { position: relative; display: grid; min-width: 0; justify-items: start; gap: 8px; color: var(--muted); }
+    .demo-step:not(:last-child)::after { position: absolute; top: 14px; left: 30px; width: calc(100% - 22px); height: 1px; background: var(--line); content: ""; transition: background .35s ease; }
+    .demo-step > span { position: relative; z-index: 1; display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); font-size: 11px; font-weight: 700; transition: border-color .35s ease, background .35s ease, color .35s ease, transform .35s var(--ease); }
+    .demo-step strong { font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .demo-step.is-done { color: var(--accent-deep); }
+    .demo-step.is-done:not(:last-child)::after { background: var(--accent); }
+    .demo-step.is-done > span, .demo-step.is-current > span { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .demo-step.is-current > span { transform: scale(1.1); box-shadow: 0 0 0 4px rgb(40 88 204 / .12); }
+    .demo-step.is-current strong { color: var(--ink); }
+    .demo-activity { display: flex; min-height: 58px; align-items: center; gap: 11px; margin-bottom: 17px; padding: 10px 12px; border-left: 2px solid var(--accent); background: var(--paper-soft); }
+    .demo-activity-icon { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; background: #fff; color: var(--accent-deep); font-size: 15px; font-weight: 700; }
+    .demo-activity p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .demo-advance { min-height: 44px; padding: 10px 13px; font-size: 12px; }
+    .demo-advance > span:last-child { display: inline-block; font-size: 17px; transition: transform .25s var(--ease); }
+    .demo-advance:hover > span:last-child { transform: translateX(4px); }
+    .screen.is-entered .system-demo { animation: scene-reveal .95s var(--ease) both; }
 
     .screen-design { background: var(--night); color: #fff; }
     .screen-design h2 { color: #fff; }
+    .screen-design h2, .screen-build h2 { font-size: clamp(42px, 4.8vw, 62px); }
     .screen-design .screen-copy > p { color: var(--night-soft); }
     .screen-design .next-screen { color: var(--paper-strong); }
     .screen-build { background: var(--paper); }
@@ -270,7 +346,7 @@
     .contact-mark::before, .contact-mark::after {
       position: absolute; inset: 0; border: 1px solid rgb(255 255 255 / .2); border-radius: 50%; content: "";
     }
-    .contact-mark::after { inset: 13%; border-style: dashed; animation: orbit-turn 50s linear infinite; }
+    .contact-mark::after { inset: 13%; border-style: dashed; }
     .contact-mark img {
       display: block; width: 56%; height: 62%; padding: 7%; border-radius: 50%;
       background: var(--paper); object-fit: contain;
@@ -290,24 +366,45 @@
     .motion-control svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; }
     .screen.is-entered .screen-copy { animation: scene-in .7s var(--ease) both; }
     .screen.is-entered .hero-stage::before,
-    .screen.is-entered .focus-map::after { animation: orbit-arrive .9s var(--ease) both; }
+    .screen.is-entered .hero-stage::after { animation: orbit-arrive .9s var(--ease) both; }
+    .screen.is-entered .hero-shader { animation: shader-appear .8s var(--ease) both, shader-drift 18s linear infinite; }
     .screen.is-entered .hero-gear-rotor { animation: gear-settle 1.35s var(--ease) both; }
+    .screen.is-entered .hero-logo img { animation: logo-arrive .8s var(--ease) .16s both; }
+    .screen.is-entered .services-intro { animation: scene-in .7s var(--ease) both; }
+    .screen.is-entered .service-card { animation: card-rise .72s var(--ease) both; }
+    .screen.is-entered .service-card:nth-child(2) { animation-delay: .12s; }
+    .screen.is-entered .service-card:nth-child(3) { animation-delay: .24s; }
+    .screen.is-entered .service-icon svg { animation: icon-draw .8s var(--ease) .2s both; }
+    .screen.is-entered .process-flow::after { animation: path-grow 1.15s var(--ease) .15s both; }
+    .screen.is-entered .process-step { animation: process-step-in .55s var(--ease) both; }
+    .screen.is-entered .process-step:nth-child(2) { animation-delay: .12s; }
+    .screen.is-entered .process-step:nth-child(3) { animation-delay: .24s; }
+    .screen.is-entered .process-step:nth-child(4) { animation-delay: .36s; }
+    .screen.is-entered .demo-step { animation: process-step-in .5s var(--ease) both; }
+    .screen.is-entered .demo-step:nth-child(2) { animation-delay: .1s; }
+    .screen.is-entered .demo-step:nth-child(3) { animation-delay: .2s; }
+    .screen.is-entered .demo-step:nth-child(4) { animation-delay: .3s; }
+    .screen.is-entered .demo-step:nth-child(5) { animation-delay: .4s; }
     .screen.is-entered .contact-mark::after { animation: contact-ring-arrive .9s var(--ease) both; }
+    .screen.is-entered .contact-mark img { animation: logo-arrive .8s var(--ease) .15s both; }
     .screen.is-entered .project-preview { animation: scene-reveal .95s var(--ease) both; }
-    .screen.is-entered .focus-point { animation: point-in .65s var(--ease) both; }
-    .screen.is-entered .focus-point-two { animation-delay: .11s; }
-    .screen.is-entered .focus-point-three { animation-delay: .22s; }
     .screen.is-entered .preview-window img { animation: preview-settle .9s var(--ease) both; }
 
     @keyframes orbit-arrive {
       from { opacity: .35; transform: translate(-50%, -50%) rotate(-18deg); }
       to { opacity: 1; transform: translate(-50%, -50%) rotate(0); }
     }
+    @keyframes shader-appear { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes shader-drift { to { background-position: 118px 118px; } }
     @keyframes contact-ring-arrive { from { opacity: .35; transform: rotate(-18deg); } to { opacity: 1; transform: rotate(0); } }
     @keyframes gear-settle { from { opacity: .45; transform: rotate(-18deg); } to { opacity: 1; transform: rotate(0); } }
     @keyframes scene-in { from { opacity: .45; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes scene-reveal { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
-    @keyframes point-in { from { opacity: .4; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes logo-arrive { from { opacity: .25; transform: scale(.84) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes card-rise { from { opacity: .4; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes icon-draw { from { opacity: .4; transform: scale(.75); } to { opacity: 1; transform: scale(1); } }
+    @keyframes path-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes process-step-in { from { opacity: .3; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
     @keyframes preview-settle { from { transform: scale(1.075); } to { transform: scale(1.025); } }
 
     @media (max-width: 980px) {
@@ -317,8 +414,11 @@
       .nav a { font-size: 12px; }
       .screen-layout { gap: 36px; }
       .screen-hero .screen-layout { gap: 18px; }
+      .system-demo-body { grid-template-columns: 1fr; }
+      .system-demo-sidebar { display: none; }
       .screen h1, .screen h2 { font-size: clamp(40px, 5.4vw, 64px); }
       .screen-hero h1 { font-size: clamp(48px, 6.2vw, 76px); }
+      .screen-design h2, .screen-build h2 { font-size: clamp(40px, 4.8vw, 58px); }
       .project-meta { align-items: flex-start; flex-direction: column; gap: 5px; }
       .contact-mark { width: clamp(160px, 22vw, 240px); }
     }
@@ -343,24 +443,41 @@
       html:not(.js) .menu-toggle { display: none; }
       html:not(.js) .nav { position: static; display: flex; flex-basis: 100%; padding: 0 0 15px; box-shadow: none; }
       .screen { min-height: 100svh; padding: calc(var(--header-height) + 44px) 0 46px; }
-      .screen-layout, .screen-hero .screen-layout, .screen-understand .screen-layout {
+      .screen-layout, .screen-hero .screen-layout, .screen-process .screen-layout {
         grid-template-columns: 1fr; gap: 24px;
       }
+      .screen-demo .screen-layout { gap: 22px; }
+      .system-demo-main { padding: 18px 14px; }
+      .demo-breadcrumb { margin-bottom: 15px; }
+      .demo-progress-heading { margin-top: 19px; }
+      .demo-steps { margin-bottom: 16px; }
+      .demo-activity { padding: 9px; }
       .screen-hero { align-content: center; }
       .screen-hero .screen-layout { gap: 10px; }
+      .services-wrap { gap: 0; }
+      .services-intro { grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+      .services-intro h2 { font-size: clamp(40px, 10vw, 56px); }
+      .services-intro p { max-width: 56ch; font-size: 15px; }
+      .services-grid { grid-template-columns: 1fr; gap: 10px; }
+      .service-card { min-height: 0; padding: 20px; }
+      .service-card-top { margin-bottom: 12px; }
+      .service-icon { width: 42px; height: 42px; }
+      .service-card p { max-width: none; margin-bottom: 12px; }
+      .services-note { margin-top: 16px; }
       .screen h1, .screen h2 { margin-bottom: 14px; font-size: clamp(40px, 10.5vw, 58px); }
       .screen-hero h1 { max-width: 580px; font-size: clamp(46px, 12vw, 66px); }
+      .screen-design h2, .screen-build h2 { font-size: clamp(37px, 9.6vw, 54px); }
       .screen-copy > p { margin-bottom: 20px; font-size: 17px; }
       .actions { gap: 10px; }
       .button { min-height: 48px; padding: 12px 14px; }
       .next-screen { margin-top: 16px; }
       .hero-stage { width: min(100%, 410px); margin: -10px auto 0; }
       .hero-stage-note { bottom: 5%; font-size: 12px; }
-      .focus-map { width: min(100%, 540px); margin: 2px auto 0; }
-      .focus-point { min-height: 42px; padding: 7px 11px; font-size: 13px; }
-      .focus-point-one { top: 4%; left: 1%; }
-      .focus-point-two { top: 7%; right: 0; }
-      .focus-point-three { right: 4%; bottom: 1%; }
+      .process-flow { margin-top: 3px; }
+      .process-step { grid-template-columns: 42px 1fr; gap: 14px; padding: 10px 0; }
+      .process-marker { width: 42px; height: 42px; }
+      .process-flow::before, .process-flow::after { left: 20px; }
+      .process-note { font-size: 14px; }
       .project-preview { width: 100%; }
       .project-meta { align-items: center; flex-direction: row; flex-wrap: wrap; }
       .preview-bar { min-height: 40px; padding-inline: 10px; font-size: 12px; }
@@ -393,7 +510,7 @@
       }
       html:not(.motion-on) .hero-stage::before,
       html:not(.motion-on) .hero-gear-rotor,
-      html:not(.motion-on) .focus-map::after,
+      html:not(.motion-on) .hero-shader,
       html:not(.motion-on) .contact-mark::after { animation: none; }
     }
     html.motion-off { scroll-behavior: auto; scroll-snap-type: none; }
@@ -411,10 +528,11 @@
         <img src="assets/tukur-logo-original.png" alt="" width="422" height="497">
         <span>TUKUR SOLUTIONS</span>
       </a>
-      <nav class="nav" id="main-nav" aria-label="Etapas del recorrido" data-open="false">
-        <a href="#entender" data-stage-link>Entender</a>
-        <a href="#disenar" data-stage-link>Diseñar</a>
-        <a href="#construir" data-stage-link>Construir</a>
+      <nav class="nav" id="main-nav" aria-label="Navegación principal" data-open="false">
+        <a href="#servicios" data-stage-link>Servicios</a>
+        <a href="#proceso" data-stage-link>Proceso</a>
+        <a href="#demo" data-stage-link>Demo</a>
+        <a href="#trabajo" data-stage-link>Proyectos</a>
         <a class="nav-cta" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
       </nav>
       <button class="motion-control" type="button" aria-pressed="false" aria-label="Reducir movimiento">
@@ -432,16 +550,17 @@
     <section class="screen screen-hero" id="inicio" aria-labelledby="hero-title" data-chapter>
       <div class="screen-layout shell">
         <div class="screen-copy">
-          <h1 id="hero-title">Tecnología con <span>sensibilidad artística.</span></h1>
-          <p>Diseño UX/UI y desarrollo web, desde la idea hasta una experiencia que ya se puede recorrer.</p>
+          <h1 id="hero-title">Convertimos ideas en <span>soluciones digitales útiles.</span></h1>
+          <p>Somos un estudio digital de Guatemala. Diseñamos experiencias UX/UI y construimos sitios web, sistemas y automatizaciones a la medida para negocios y organizaciones.</p>
           <div class="actions">
-            <a class="button button-primary" href="#entender">Empezar el recorrido
+            <a class="button button-primary" href="#servicios">Explorar servicios
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
             </a>
-            <a class="button button-secondary" href="#disenar">Ver proyectos</a>
+            <a class="button button-secondary" href="#trabajo">Ver proyectos</a>
           </div>
         </div>
         <div class="hero-stage" aria-hidden="true">
+          <div class="hero-shader"></div>
           <svg class="hero-gear" viewBox="0 0 600 600">
             <g class="hero-gear-rotor">
               <circle cx="300" cy="300" r="266"/>
@@ -460,38 +579,137 @@
             </g>
           </svg>
           <div class="hero-logo"><img src="assets/tukur-logo-original.png" alt="" width="422" height="497" fetchpriority="high"></div>
-          <div class="hero-stage-note"><span>Una idea toma forma paso a paso</span><span>Deslizá para seguir ↓</span></div>
+          <div class="hero-stage-note"><span>De la idea al producto digital</span><span>Deslizá para seguir ↓</span></div>
         </div>
       </div>
     </section>
 
-    <section class="screen screen-understand" id="entender" aria-labelledby="understand-title" data-chapter>
+    <section class="screen screen-services" id="servicios" aria-labelledby="services-title" data-chapter>
+      <div class="services-wrap shell">
+        <div class="services-intro">
+          <h2 id="services-title">Diseño y tecnología para resolver necesidades reales.</h2>
+          <p>Trabajamos con negocios, profesionales y organizaciones que necesitan comunicar mejor su oferta, ordenar un proceso o llevar una idea a digital. Primero entendemos el problema; después, qué conviene diseñar y construir.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="service-number">01</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><rect x="6" y="7" width="36" height="26" rx="2"/><path d="M14 41h20M24 33v8M13 16h13M13 22h8M31 18l3 3 6-7"/></svg>
+              </span>
+            </div>
+            <h3>Diseño UX/UI</h3>
+            <p>Investigamos necesidades, ordenamos flujos y prototipamos interfaces antes de programar.</p>
+            <span class="service-detail">Experiencias claras, pensadas para personas.</span>
+          </article>
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="service-number">02</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="2"/><path d="M5 17h38M12 12.5h.1M17 12.5h.1M13 24h22M13 30h15M13 36h19"/></svg>
+              </span>
+            </div>
+            <h3>Sitios web</h3>
+            <p>Diseñamos y desarrollamos sitios responsivos que comunican tu propuesta y facilitan el siguiente paso.</p>
+            <span class="service-detail">Identidad, contenido y navegación en sintonía.</span>
+          </article>
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="service-number">03</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="5"/><path d="M24 3v8M24 37v8M3 24h8M37 24h8M9 9l6 6M33 33l6 6M39 9l-6 6M15 33l-6 6"/></svg>
+              </span>
+            </div>
+            <h3>Sistemas y automatización</h3>
+            <p>Creamos herramientas digitales a medida para organizar información y simplificar tareas repetitivas.</p>
+            <span class="service-detail">El alcance se define según cada proceso.</span>
+          </article>
+        </div>
+        <p class="services-note">De una primera idea a una solución digital en uso, trabajamos contigo en cada decisión.</p>
+      </div>
+    </section>
+
+    <section class="screen screen-process" id="proceso" aria-labelledby="process-title" data-chapter>
       <div class="screen-layout shell">
         <div class="screen-copy">
-          <h2 id="understand-title">Todo empieza por entender.</h2>
-          <p>Escuchamos a quién sirve la solución, qué necesita y qué debería cambiar.</p>
-          <a class="next-screen" href="#disenar">Seguir a diseño
+          <h2 id="process-title">Un camino claro, contigo en cada decisión.</h2>
+          <p>Primero entendemos el problema. Después definimos qué construir y comprobamos que la solución sea fácil de usar.</p>
+          <div class="process-note">La IA nos ayuda a explorar y construir con agilidad. El criterio sobre el producto, el diseño y las prioridades sigue siendo humano.</div>
+          <a class="next-screen" href="#demo">Probar una demo
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
           </a>
         </div>
-        <div class="focus-map" role="img" aria-label="Personas, necesidad y contexto se conectan para orientar una decisión de diseño">
-          <svg class="focus-map-lines" viewBox="0 0 680 520" aria-hidden="true">
-            <path d="M145 108 C205 180 240 205 300 250 M525 108 C465 180 440 205 380 250 M475 440 C425 380 397 334 360 285"/>
-          </svg>
-          <div class="focus-map-center">Una dirección<br>con sentido</div>
-          <span class="focus-point focus-point-one">Personas</span>
-          <span class="focus-point focus-point-two">Necesidad</span>
-          <span class="focus-point focus-point-three">Contexto</span>
+        <ol class="process-flow" aria-label="Etapas de trabajo de Tukur Solutions">
+          <li class="process-step">
+            <span class="process-marker" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10h5M10.5 7.5v5"/></svg></span>
+            <div class="process-step-copy"><span>PASO 01</span><h3>Entender</h3><p>Personas, contexto y necesidad.</p></div>
+          </li>
+          <li class="process-step">
+            <span class="process-marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6M9 12h6M9 15h3"/></svg></span>
+            <div class="process-step-copy"><span>PASO 02</span><h3>Definir</h3><p>Alcance, prioridades y tecnología.</p></div>
+          </li>
+          <li class="process-step">
+            <span class="process-marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 9h8M8 12h5M8 15h7"/><circle cx="17" cy="17" r="3"/></svg></span>
+            <div class="process-step-copy"><span>PASO 03</span><h3>Diseñar</h3><p>Estructura, interfaz y prototipo.</p></div>
+          </li>
+          <li class="process-step">
+            <span class="process-marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/><circle cx="12" cy="12" r="10"/></svg></span>
+            <div class="process-step-copy"><span>PASO 04</span><h3>Construir</h3><p>Desarrollo, revisión y puesta en marcha.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="screen screen-demo" id="demo" aria-labelledby="demo-title" data-chapter>
+      <div class="screen-layout shell">
+        <div class="screen-copy">
+          <h2 id="demo-title">Un sistema claro se entiende al usarlo.</h2>
+          <p>Probá este prototipo: una solicitud avanza por definición, diseño y desarrollo hasta quedar lista. Así se puede hacer visible un proceso antes de convertirlo en producto.</p>
+          <p class="demo-disclaimer">Prototipo interactivo de muestra; no corresponde a un sistema publicado para un cliente.</p>
+          <a class="next-screen" href="#trabajo">Ver trabajo publicado
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+          </a>
+        </div>
+        <div class="system-demo" role="group" aria-label="Prototipo interactivo de seguimiento de una solicitud">
+          <div class="system-demo-topbar">
+            <div class="system-demo-brand"><span aria-hidden="true">T</span><strong>Flujo</strong><small>PROTOTIPO</small></div>
+            <span class="demo-avatar" aria-hidden="true">TS</span>
+          </div>
+          <div class="system-demo-body">
+            <aside class="system-demo-sidebar" aria-hidden="true">
+              <span class="demo-sidebar-title">ESPACIO DE TRABAJO</span>
+              <span class="demo-menu-item demo-menu-active"><span class="demo-menu-dot"></span>Solicitudes<span class="demo-count">03</span></span>
+              <span class="demo-menu-item"><span class="demo-menu-dot"></span>Proyectos</span>
+              <span class="demo-menu-item"><span class="demo-menu-dot"></span>Reportes</span>
+            </aside>
+            <div class="system-demo-main">
+              <div class="demo-breadcrumb">Solicitudes <span>/</span> SOL-024</div>
+              <div class="demo-heading-row">
+                <div><h3>Nuevo sitio web</h3><p>Solicitud de ejemplo · Actualizada hoy</p></div>
+                <span class="demo-status" id="demo-current-status">RECIBIDA</span>
+              </div>
+              <div class="demo-progress-heading"><strong>Progreso del proyecto</strong><span id="demo-progress-count">01 / 05</span></div>
+              <ol class="demo-steps" aria-label="Etapas de la solicitud">
+                <li class="demo-step is-current" data-demo-step aria-current="step"><span>01</span><strong>Recibida</strong></li>
+                <li class="demo-step" data-demo-step><span>02</span><strong>Definición</strong></li>
+                <li class="demo-step" data-demo-step><span>03</span><strong>Diseño</strong></li>
+                <li class="demo-step" data-demo-step><span>04</span><strong>Desarrollo</strong></li>
+                <li class="demo-step" data-demo-step><span>05</span><strong>Lista</strong></li>
+              </ol>
+              <div class="demo-activity"><span class="demo-activity-icon" aria-hidden="true">↗</span><p id="demo-message" aria-live="polite">Solicitud registrada. El equipo empieza por entender la necesidad.</p></div>
+              <button class="button button-primary demo-advance" id="demo-advance" type="button"><span class="demo-button-label">Avanzar solicitud</span><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="screen screen-design" id="disenar" aria-labelledby="design-title" data-chapter>
+    <section class="screen screen-design" id="trabajo" aria-labelledby="design-title" data-chapter data-nav-target="#trabajo">
       <div class="screen-layout shell">
         <div class="screen-copy">
-          <h2 id="design-title">El diseño ordena el recorrido.</h2>
-          <p>FIPQ reúne el festival y Metáfora Editores en una misma experiencia, con caminos claros para cada espacio.</p>
-          <a class="next-screen" href="#construir">Ver otro proyecto
+          <h2 id="design-title">FIPQ: festival y editorial, en un mismo recorrido.</h2>
+          <p>La información del festival se dispersaba entre publicaciones. Diseñamos un sitio que reúne programa, identidad y Metáfora Editores, con una entrada clara para cada espacio.</p>
+          <a class="next-screen" href="#witchu">Ver el siguiente proyecto
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
           </a>
         </div>
@@ -507,17 +725,17 @@
               <img src="assets/fipq-captura-interior.webp" alt="Pantalla de inicio del FIPQ, con accesos al festival y a Metáfora Editores" width="1265" height="711" loading="lazy" decoding="async">
             </span>
           </a>
-          <div class="project-meta"><strong>FIPQ + Metáfora Editores</strong><span>Diseño UX/UI · Sitio publicado</span></div>
+          <div class="project-meta"><strong>FIPQ + Metáfora Editores</strong><span>UX/UI · Arquitectura de información · Sitio publicado</span></div>
         </div>
       </div>
     </section>
 
-    <section class="screen screen-build" id="construir" aria-labelledby="build-title" data-chapter>
+    <section class="screen screen-build" id="witchu" aria-labelledby="build-title" data-chapter data-nav-target="#trabajo">
       <div class="screen-layout shell">
         <div class="screen-copy">
-          <h2 id="build-title">Una buena idea se demuestra en uso.</h2>
-          <p>Witchu guía desde una entrada con carácter hasta el portafolio, los servicios y el contacto.</p>
-          <a class="next-screen" href="#contacto">Hablemos de tu idea
+          <h2 id="build-title">Witchu: el trabajo de Luis, fácil de explorar.</h2>
+          <p>El portafolio organiza proyectos, servicios y contacto en una experiencia visual hecha para que cada visitante descubra su trabajo.</p>
+          <a class="next-screen" href="#contacto">Hablemos de tu proyecto
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
           </a>
         </div>
@@ -542,10 +760,10 @@
       <div class="contact-layout">
         <div class="screen-copy">
           <h2 id="contact-title">¿Qué querés hacer realidad?</h2>
-          <p>Contanos qué necesitás cambiar. Pensamos contigo el siguiente paso y cómo darle forma.</p>
+          <p>¿Tenés una idea o un proceso que necesita mejorar? Contanos el desafío y pensemos una solución adecuada para quienes la van a usar.</p>
           <div class="actions">
             <a class="button button-primary" href="mailto:mylothings29@gmail.com?subject=Consulta%20de%20proyecto%20para%20Tukur%20Solutions">
-              Escribir a Tukur
+              Conversar sobre un proyecto
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </div>
@@ -592,7 +810,7 @@
       if (!screen || screen === activeScreen) return;
       activeScreen = screen;
       screens.forEach((item) => item.classList.toggle('is-current', item === screen));
-      const currentId = '#' + screen.id;
+      const currentId = screen.dataset.navTarget || '#' + screen.id;
       stageLinks.forEach((link) => {
         if (link.getAttribute('href') === currentId) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -602,19 +820,67 @@
     }
 
     if ('IntersectionObserver' in window) {
+      const visibleScreens = new Map();
       const screenObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('is-entered');
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-entered');
+            visibleScreens.set(entry.target, entry.intersectionRatio);
+          } else {
+            entry.target.classList.remove('is-entered');
+            visibleScreens.delete(entry.target);
+          }
         });
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
-        if (visible) setActiveScreen(visible.target);
+        const current = Array.from(visibleScreens.entries())
+          .sort((first, second) => second[1] - first[1])[0];
+        if (current) setActiveScreen(current[0]);
       }, { threshold: [0.25, 0.45, 0.65, 0.85] });
       screens.forEach((screen) => screenObserver.observe(screen));
     } else {
       screens.forEach((screen) => screen.classList.add('is-entered'));
       setActiveScreen(screens[0]);
+    }
+
+    const demoAdvance = document.querySelector('#demo-advance');
+    if (demoAdvance) {
+      const demoSteps = Array.from(document.querySelectorAll('[data-demo-step]'));
+      const demoStatus = document.querySelector('#demo-current-status');
+      const demoCount = document.querySelector('#demo-progress-count');
+      const demoMessage = document.querySelector('#demo-message');
+      const demoButtonLabel = demoAdvance.querySelector('.demo-button-label');
+      const demoButtonArrow = demoAdvance.querySelector('[aria-hidden="true"]');
+      const demoStates = [
+        { label: 'Recibida', message: 'Solicitud registrada. El equipo empieza por entender la necesidad.' },
+        { label: 'Definición', message: 'Objetivo y alcance definidos para mantener claro el siguiente paso.' },
+        { label: 'Diseño', message: 'El flujo se revisa en un prototipo antes de empezar a programar.' },
+        { label: 'Desarrollo', message: 'La interfaz y las funciones se construyen y pasan a revisión.' },
+        { label: 'Lista', message: 'La solución queda lista para ponerse en marcha.' }
+      ];
+      let demoIndex = 0;
+
+      function showDemoState(index) {
+        demoIndex = index;
+        demoSteps.forEach((step, stepIndex) => {
+          const current = stepIndex === demoIndex;
+          step.classList.toggle('is-current', current);
+          step.classList.toggle('is-done', stepIndex < demoIndex);
+          if (current) step.setAttribute('aria-current', 'step');
+          else step.removeAttribute('aria-current');
+        });
+        demoStatus.textContent = demoStates[demoIndex].label;
+        demoCount.textContent = String(demoIndex + 1).padStart(2, '0') + ' / 05';
+        demoMessage.textContent = demoStates[demoIndex].message;
+        const complete = demoIndex === demoStates.length - 1;
+        demoButtonLabel.textContent = complete ? 'Reiniciar demo' : 'Avanzar solicitud';
+        demoButtonArrow.textContent = complete ? '↻' : '→';
+        demoAdvance.setAttribute('aria-label', complete ? 'Reiniciar la demostración' : 'Avanzar la solicitud a la siguiente etapa');
+      }
+
+      demoAdvance.addEventListener('click', () => {
+        const nextIndex = demoIndex === demoStates.length - 1 ? 0 : demoIndex + 1;
+        showDemoState(nextIndex);
+      });
+      showDemoState(0);
     }
     window.addEventListener('scroll', queueProgress, { passive: true });
     window.addEventListener('resize', queueProgress);

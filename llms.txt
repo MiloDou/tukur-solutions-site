@@ -1,14 +1,14 @@
 # Tukur Solutions
 
-> Diseñamos y construimos soluciones digitales con identidad propia, criterio humano y sensibilidad artística desde Guatemala.
+> Tukur Solutions es un estudio digital de Guatemala que diseña experiencias UX/UI y construye sitios web, sistemas y automatizaciones a la medida.
 
-Tukur Solutions combina inteligencia natural para comprender, analizar, decidir y diseñar con inteligencia artificial como apoyo para explorar y construir. La dirección de cada proyecto sigue siendo humana. El alcance se define con cada cliente.
+Tukur acompaña a negocios, organizaciones y proyectos culturales desde la comprensión de una necesidad hasta el diseño y la construcción de una solución digital. Sus servicios incluyen diseño UX/UI, sitios web, sistemas y automatización. El alcance se define con cada cliente. La IA sirve como apoyo para explorar y construir; las decisiones de producto y diseño siguen bajo dirección humana.
 
 ## Sitio oficial
 
 - [Inicio](https://tukursolutions.com/): Presentación de Tukur Solutions y su propuesta.
-- [Filosofía](https://tukursolutions.com/#filosofia): Cómo trabajan juntas la inteligencia natural y la artificial.
-- [Servicios](https://tukursolutions.com/#servicios): Sitios web, portafolios, diseño y dirección digital.
-- [Proceso](https://tukursolutions.com/#proceso): Escuchar, definir y construir con el cliente.
-- [Proyectos](https://tukursolutions.com/#trabajo): Festival Internacional de Poesía de Quetzaltenango y Witchu, el portafolio de Luis Gómez.
+- [Servicios](https://tukursolutions.com/#servicios): Diseño UX/UI, sitios web, sistemas y automatización.
+- [Proceso](https://tukursolutions.com/#proceso): Entender, definir, diseñar y construir con el cliente.
+- [Demo interactiva](https://tukursolutions.com/#demo): Prototipo conceptual de seguimiento de una solicitud; no es un sistema publicado para un cliente.
+- [Proyectos](https://tukursolutions.com/#trabajo): Festival Internacional de Poesía de Quetzaltenango y Metáfora Editores; Witchu, el portafolio de Luis Gómez.
 - [Contacto](https://tukursolutions.com/#contacto): Información para conversar sobre un proyecto.
