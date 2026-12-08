@@ -124,7 +124,7 @@ La navegación forma un recorrido de siete pantallas: inicio, servicios, proceso
 
 ## Elevation & Depth
 
-La página es principalmente plana. Los divisores y los cambios entre blanco y tinta crean estructura. La galería de proyectos usa un fondo oscuro para dar presencia a las capturas. La navegación móvil y el control de movimiento se separan con bordes y superficies; el logo recibe una sombra externa neutra para destacarlo sin modificar los píxeles del archivo.
+La página es principalmente plana. Los divisores y los cambios entre blanco y tinta crean estructura. La galería de proyectos usa un fondo oscuro para dar presencia a las capturas. La barra fija de navegación usa una superficie blanca de alta opacidad con desenfoque suave: el contenido sigue pasando por debajo y la barra conserva su jerarquía. Cuando el sistema solicita menos transparencia o más contraste, la superficie pasa a blanco sólido. No se usan superficies translúcidas en el resto de la página. La navegación móvil y el control de movimiento se separan con bordes; el logo recibe una sombra externa neutra para destacarlo sin modificar los píxeles del archivo.
 
 La pantalla de contacto usa tinta oscura como cierre visual. Los círculos que enmarcan el logo aportan profundidad sin competir con el mensaje ni con el botón de contacto.
 
@@ -145,11 +145,11 @@ El activo oficial es [`assets/tukur-logo-original.png`](assets/tukur-logo-origin
 
 ### Navegación
 
-Barra superior fija con el logo, enlaces a servicios, proceso y proyectos y un CTA de contacto. La sección activa queda marcada mientras el visitante avanza; los enlaces permiten saltar entre pantallas. En móvil los enlaces se muestran en un panel vertical controlado por un botón con estado accesible; Escape lo cierra. El desplazamiento sigue bajo control del visitante.
+Barra superior fija con el logo, enlaces a servicios, proceso y proyectos y un CTA de contacto. Su desenfoque discreto la separa del contenido que pasa por debajo sin competir con la marca. La sección activa queda marcada mientras el visitante avanza; los enlaces permiten saltar entre pantallas. En móvil los enlaces se muestran en un panel vertical controlado por un botón con estado accesible; Escape lo cierra. El desplazamiento sigue bajo control del visitante.
 
 ### Recorrido
 
-El recorrido presenta tres servicios, cuatro etapas de trabajo, una demostración con vistas de solicitudes, proyectos y reportes, y dos proyectos publicados. La demostración permite recorrer cinco estados de una solicitud y está identificada claramente como un ejemplo con datos ficticios. Cada pantalla mantiene una idea principal y un enlace claro al paso siguiente. No atrapar el scroll ni esconder contenido para crear el efecto.
+El recorrido presenta tres servicios, cuatro etapas de trabajo, una demostración con vistas de solicitudes, proyectos y reportes, y dos proyectos publicados. La demostración permite recorrer cinco estados de una solicitud y está identificada claramente como un ejemplo con datos ficticios. Los botones responden al presionarlos; al avanzar o volver, las tareas y el reporte cambian juntos, y las barras acompañan sus valores. Cada pantalla mantiene una idea principal y un enlace claro al paso siguiente. No atrapar el scroll ni esconder contenido para crear el efecto.
 
 ### Casos de trabajo
 
@@ -157,7 +157,7 @@ Las pantallas de proyectos presentan el Festival Internacional de Poesía de Que
 
 ### Escenario del logo y movimiento
 
-El logo original permanece centrado, completo y sobre una superficie clara. El hero no lleva fondos en movimiento ni adornos que se crucen con el logo. Las pantallas de servicios, proceso y proyectos aparecen con transiciones breves; la demostración cambia entre vistas y etapas al pulsar sus controles. En escritorio, el ajuste de scroll es por proximidad; no se impide avanzar libremente. En móvil no hay ajuste forzado. Mantener el control visible para reducir animaciones y respetar `prefers-reduced-motion`; el movimiento nunca condiciona la lectura ni el acceso a los sitios publicados.
+El logo original permanece centrado, completo y sobre una superficie clara. El hero no lleva fondos en movimiento ni adornos que se crucen con el logo. Las pantallas de servicios, proceso y proyectos aparecen con transiciones breves; la demostración cambia entre vistas y etapas al pulsar sus controles. Las respuestas empiezan al presionar, los cambios pueden revertirse con la etapa anterior y los estados relacionados permanecen sincronizados. En escritorio, el ajuste de scroll es por proximidad; no se impide avanzar libremente. En móvil no hay ajuste forzado. Mantener el control visible para reducir animaciones y respetar `prefers-reduced-motion`, `prefers-reduced-transparency` y `prefers-contrast`; el movimiento nunca condiciona la lectura ni el acceso a los sitios publicados.
 
 ## Do's and Don'ts
 
@@ -167,6 +167,7 @@ El logo original permanece centrado, completo y sobre una superficie clara. El h
 - **Do** mantener la secuencia blanco → información clara → galería oscura de trabajo real → panel de contacto oscuro.
 - **Do** aplicar Manrope con los pesos de marca: `600/700` títulos, `400` párrafos y `500` botones y etiquetas.
 - **Do** reservar el cobalto para llamadas a la acción, enlaces, foco y conexiones visuales.
+- **Do** usar desenfoque translúcido solo en la navegación fija, donde separa una capa funcional del contenido que se desplaza.
 - **Do** mostrar el aporte de Tukur junto al trabajo de cada cliente, con crédito preciso.
 - **Do** permitir que la experiencia funcione sin animación y con teclado.
 
@@ -174,7 +175,7 @@ El logo original permanece centrado, completo y sobre una superficie clara. El h
 
 - **Don't** modificar la forma, color, letras o proporción del logo.
 - **Don't** tomar los colores de un cliente como colores generales de Tukur.
-- **Don't** añadir degradados, vidrio, brillos o chips decorativos que desplacen el trabajo y el mensaje.
+- **Don't** añadir degradados, vidrio decorativo, brillos o chips que desplacen el trabajo y el mensaje.
 - **Don't** usar ilustraciones genéricas de IA para representar el criterio humano.
 - **Don't** usar mayúsculas en párrafos ni etiquetas diminutas para sostener el estilo editorial.
 - **Don't** mostrar datos ficticios sin identificarlos como ejemplos ni atribuir resultados a proyectos sin evidencia pública.
